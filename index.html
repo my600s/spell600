@@ -1,0 +1,2983 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="英文拼字600" />
+  <title>英文拼字王 600 — 20 關卡 Anagram 挑戰</title>
+  <style>
+    :root {
+      --bg-grad-start: #f0f4ff;
+      --bg-grad-end: #fef6e4;
+      --card-bg: #ffffff;
+      --text-main: #1e293b;
+      --text-muted: #64748b;
+      --primary: #4f46e5;
+      --primary-hover: #4338ca;
+      --primary-soft: #eef2ff;
+      --accent: #f59e0b;
+      --accent-soft: #fef3c7;
+      --success: #10b981;
+      --success-soft: #d1fae5;
+      --danger: #ef4444;
+      --danger-soft: #fee2e2;
+      --border: #e2e8f0;
+      --tile-bg: #ffffff;
+      --tile-border: #cbd5e1;
+      --tile-shadow: #94a3b8;
+      --slot-bg: #f8fafc;
+      --slot-border: #cbd5e1;
+      --radius-lg: 20px;
+      --radius-md: 12px;
+      --tile-size: clamp(38px, 9.6vw, 58px);
+      --tile-height: clamp(46px, 11vw, 66px);
+      --tile-font: clamp(1.15rem, 3.6vw, 1.65rem);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", "Segoe UI", Roboto, sans-serif;
+      color: var(--text-main);
+      background: linear-gradient(135deg, var(--bg-grad-start) 0%, var(--bg-grad-end) 100%);
+      padding: env(safe-area-inset-top, 12px) 12px env(safe-area-inset-bottom, 20px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 780px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    /* 頂部使用者與狀態列 */
+    .top-bar {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 12px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+    }
+
+    .brand-user {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .app-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid rgba(79, 70, 229, 0.15);
+    }
+
+    .pill.best {
+      background: var(--accent-soft);
+      color: #b45309;
+      border-color: rgba(245, 158, 11, 0.25);
+    }
+
+    .pill.sync-ok {
+      background: var(--success-soft);
+      color: #047857;
+      border-color: rgba(16, 185, 129, 0.25);
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    /* 按鈕樣式 */
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      border-radius: var(--radius-md);
+      font-weight: 600;
+      transition: transform 0.1s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      touch-action: manipulation;
+    }
+
+    button:active {
+      transform: scale(0.96);
+    }
+
+    button:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .btn-sm {
+      padding: 7px 11px;
+      font-size: 0.84rem;
+      background: #f1f5f9;
+      color: var(--text-main);
+    }
+
+    .btn-sm:hover:not(:disabled) {
+      background: #e2e8f0;
+    }
+
+    .btn-primary {
+      padding: 10px 18px;
+      font-size: 0.95rem;
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 3px 0 #3730a3;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+    }
+
+    .btn-secondary {
+      padding: 10px 15px;
+      font-size: 0.92rem;
+      background: #f1f5f9;
+      color: var(--text-main);
+      box-shadow: 0 3px 0 #cbd5e1;
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background: #e2e8f0;
+    }
+
+    .btn-accent {
+      padding: 10px 15px;
+      font-size: 0.92rem;
+      background: var(--accent-soft);
+      color: #92400e;
+      box-shadow: 0 3px 0 #fcd34d;
+    }
+
+    .btn-danger {
+      padding: 9px 14px;
+      font-size: 0.88rem;
+      background: var(--danger-soft);
+      color: #b91c1c;
+    }
+
+    /* 數據儀表板 */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    .stat-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 10px 8px;
+      text-align: center;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+    }
+
+    .stat-label {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      font-weight: 600;
+      margin-bottom: 2px;
+    }
+
+    .stat-value {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .stat-value.timer-warn {
+      color: var(--danger);
+      animation: pulse 0.8s infinite alternate;
+    }
+
+    @keyframes pulse {
+      from { transform: scale(1); }
+      to { transform: scale(1.06); }
+    }
+
+    /* 主遊戲卡片 */
+    .game-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px 16px;
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.06);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .progress-badge {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      background: #f8fafc;
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+    }
+
+    .speech-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .speed-group {
+      display: inline-flex;
+      background: #f1f5f9;
+      border-radius: 10px;
+      padding: 2px;
+    }
+
+    .speed-btn {
+      padding: 5px 8px;
+      font-size: 0.78rem;
+      border-radius: 8px;
+      background: transparent;
+      color: var(--text-muted);
+    }
+
+    .speed-btn.active {
+      background: #ffffff;
+      color: var(--primary);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    }
+
+    /* 提示區 */
+    .hint-box {
+      background: linear-gradient(135deg, #eef2ff 0%, #f5f3ff 100%);
+      border: 1px solid #c7d2fe;
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      text-align: center;
+      min-height: 62px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+    }
+
+    .hint-text {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #312e81;
+    }
+
+    .hint-sub {
+      font-size: 0.8rem;
+      color: #6366f1;
+    }
+
+    .speech-fallback-msg {
+      font-size: 0.78rem;
+      color: #b45309;
+      background: var(--accent-soft);
+      padding: 4px 10px;
+      border-radius: 8px;
+      display: none;
+    }
+
+    /* 答案區與字母池 */
+    .zone-label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .tiles-zone {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 7px;
+      padding: 14px 10px;
+      border-radius: var(--radius-md);
+      min-height: calc(var(--tile-height) + 28px);
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .answer-zone {
+      background: var(--slot-bg);
+      border: 2px dashed var(--slot-border);
+    }
+
+    .answer-zone.drag-over {
+      background: #eef2ff;
+      border-color: var(--primary);
+    }
+
+    .pool-zone {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+    }
+
+    .pool-zone.drag-over {
+      background: #fef3c7;
+      border-color: var(--accent);
+    }
+
+    .answer-slot {
+      width: var(--tile-size);
+      height: var(--tile-height);
+      border-radius: 12px;
+      border: 2px dashed #cbd5e1;
+      background: rgba(255, 255, 255, 0.7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.12s ease;
+    }
+
+    .answer-slot.slot-highlight {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      transform: scale(1.05);
+    }
+
+    .answer-slot.has-tile {
+      border-style: solid;
+      border-color: transparent;
+      background: transparent;
+    }
+
+    .tile {
+      width: var(--tile-size);
+      height: var(--tile-height);
+      border-radius: 12px;
+      background: var(--tile-bg);
+      border: 2px solid var(--tile-border);
+      box-shadow: 0 4px 0 var(--tile-shadow);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: var(--tile-font);
+      font-weight: 800;
+      color: var(--text-main);
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: none;
+      cursor: grab;
+      position: relative;
+      transition: transform 0.12s ease, box-shadow 0.12s ease, opacity 0.12s ease;
+    }
+
+    .tile:hover {
+      border-color: var(--primary);
+    }
+
+    .tile.in-answer {
+      background: #eef2ff;
+      border-color: #818cf8;
+      box-shadow: 0 4px 0 #6366f1;
+      color: #312e81;
+    }
+
+    .tile.dragging-source {
+      opacity: 0.22;
+      transform: scale(0.92);
+    }
+
+    .drag-ghost {
+      position: fixed;
+      z-index: 9999;
+      pointer-events: none;
+      transform: translate(-50%, -50%) scale(1.1);
+      box-shadow: 0 12px 24px rgba(15, 23, 42, 0.22);
+      opacity: 0.95;
+    }
+
+    /* 回饋動畫 */
+    .shake {
+      animation: shakeAnim 0.38s ease;
+    }
+
+    @keyframes shakeAnim {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-7px); }
+      40% { transform: translateX(7px); }
+      60% { transform: translateX(-5px); }
+      80% { transform: translateX(5px); }
+    }
+
+    .celebrate {
+      animation: popAnim 0.35s ease;
+    }
+
+    @keyframes popAnim {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.03); }
+      100% { transform: scale(1); }
+    }
+
+    .feedback-banner {
+      min-height: 28px;
+      text-align: center;
+      font-size: 0.95rem;
+      font-weight: 700;
+      border-radius: 10px;
+      padding: 6px 12px;
+      display: none;
+    }
+
+    .feedback-banner.show {
+      display: block;
+    }
+
+    .feedback-banner.success {
+      background: var(--success-soft);
+      color: #065f46;
+    }
+
+    .feedback-banner.error {
+      background: var(--danger-soft);
+      color: #991b1b;
+    }
+
+    .feedback-banner.info {
+      background: var(--primary-soft);
+      color: #3730a3;
+    }
+
+    /* 控制列 */
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .options-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      font-size: 0.85rem;
+    }
+
+    .toggle-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .toggle-label input[type="checkbox"] {
+      width: 17px;
+      height: 17px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    select {
+      font-family: inherit;
+      font-size: 0.84rem;
+      padding: 5px 8px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text-main);
+      font-weight: 600;
+    }
+
+    /* Modal 彈窗 */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.5);
+      backdrop-filter: blur(3px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 1000;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: #ffffff;
+      width: 100%;
+      max-width: 560px;
+      max-height: 90vh;
+      overflow-y: auto;
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.25);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+    }
+
+    .modal-title {
+      font-size: 1.12rem;
+      font-weight: 800;
+      margin: 0;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-group label {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    input[type="text"],
+    input[type="password"],
+    textarea {
+      width: 100%;
+      font-family: inherit;
+      font-size: 0.92rem;
+      padding: 9px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #f8fafc;
+      color: var(--text-main);
+    }
+
+    textarea {
+      min-height: 110px;
+      resize: vertical;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.84rem;
+    }
+
+    .profile-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .profile-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: #f8fafc;
+      gap: 8px;
+    }
+
+    .profile-item.active {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .divider {
+      height: 1px;
+      background: var(--border);
+      margin: 4px 0;
+    }
+
+    .small-note {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    /* 專注作答模式：開始後隱藏上方列、統計與底部選項 */
+    .app-shell.is-playing .top-bar,
+    .app-shell.is-playing .stats-grid,
+    .app-shell.is-playing .options-bar {
+      display: none;
+    }
+
+    .app-shell.is-playing {
+      justify-content: center;
+      min-height: calc(100vh - 36px);
+    }
+
+    .start-screen,
+    .summary-screen {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 14px;
+      padding: 28px 16px;
+    }
+
+    .start-title,
+    .summary-title {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin: 0;
+    }
+
+    .btn-start-big {
+      padding: 14px 40px;
+      font-size: 1.15rem;
+      font-weight: 800;
+      border-radius: 16px;
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 5px 0 #3730a3;
+    }
+
+    .btn-start-big:hover:not(:disabled) {
+      background: var(--primary-hover);
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(120px, 1fr));
+      gap: 10px;
+      width: 100%;
+      max-width: 420px;
+    }
+
+    .summary-stat {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+    }
+
+    .summary-stat-label {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .summary-stat-value {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .review-list {
+      width: 100%;
+      max-width: 480px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      text-align: left;
+      max-height: 240px;
+      overflow-y: auto;
+    }
+
+    .review-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 7px 12px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+    }
+
+    .review-item.ok {
+      background: var(--success-soft);
+      border-color: rgba(16, 185, 129, 0.3);
+    }
+
+    .review-item.skip {
+      background: var(--danger-soft);
+      border-color: rgba(239, 68, 68, 0.25);
+    }
+
+    #game-play-area {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* 20 關卡選擇畫面 */
+    .level-overview-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .level-grid {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .level-card {
+      background: #ffffff;
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      padding: 12px 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      text-align: center;
+      color: var(--text-main);
+      box-shadow: 0 3px 0 #e2e8f0;
+      transition: transform 0.12s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .level-card:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: #f8faff;
+      transform: translateY(-2px);
+      box-shadow: 0 5px 0 rgba(79, 70, 229, 0.25);
+    }
+
+    .level-card.cleared {
+      border-color: rgba(16, 185, 129, 0.55);
+      background: linear-gradient(180deg, #ffffff 0%, #ecfdf5 100%);
+      box-shadow: 0 3px 0 rgba(16, 185, 129, 0.3);
+    }
+
+    .level-card.locked {
+      background: #f1f5f9;
+      border-color: #cbd5e1;
+      color: var(--text-muted);
+      box-shadow: none;
+      opacity: 0.72;
+      cursor: not-allowed;
+    }
+
+    .level-num {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .level-card.cleared .level-num {
+      color: #047857;
+    }
+
+    .level-card.locked .level-num {
+      color: var(--text-muted);
+    }
+
+    .level-stars {
+      font-size: 1rem;
+      letter-spacing: 2px;
+      line-height: 1.1;
+    }
+
+    .level-progress-wrap {
+      width: 100%;
+      height: 6px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .level-progress-fill {
+      height: 100%;
+      background: var(--primary);
+      border-radius: 999px;
+      transition: width 0.2s ease;
+    }
+
+    .level-card.cleared .level-progress-fill {
+      background: var(--success);
+    }
+
+    .level-meta {
+      font-size: 0.73rem;
+      color: var(--text-muted);
+      font-weight: 600;
+      line-height: 1.25;
+    }
+
+    .pos-badge {
+      display: inline-block;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: #e0e7ff;
+      color: #3730a3;
+      margin-right: 6px;
+      vertical-align: middle;
+    }
+
+    .challenge-badge {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: #92400e;
+      border: 1px solid rgba(245, 158, 11, 0.35);
+    }
+
+    .star-checklist {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      text-align: left;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 0.86rem;
+    }
+
+    .star-check-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      color: var(--text-muted);
+    }
+
+    .star-check-item.earned {
+      color: #047857;
+      font-weight: 700;
+    }
+
+    .star-rule-note {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      background: #f8fafc;
+      border: 1px dashed var(--border);
+      border-radius: 12px;
+      padding: 8px 12px;
+      line-height: 1.5;
+      text-align: left;
+      width: 100%;
+    }
+
+    @media (max-width: 640px) {
+      .level-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 520px) {
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .game-card {
+        padding: 14px 12px;
+      }
+      .top-bar {
+        padding: 10px 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell" id="app-shell">
+    <!-- 頂部使用者與同步狀態列 -->
+    <header class="top-bar">
+      <div class="brand-user">
+        <div class="app-title">🧩 英文拼字王 600</div>
+        <span class="pill" id="user-pill">👤 訪客</span>
+        <span class="pill best" id="best-pill">🏆 最高分: 0</span>
+        <span class="pill sync-ok" id="sync-status-pill">💾 本機已儲存</span>
+      </div>
+      <div class="top-actions">
+        <button class="btn-sm" id="btn-cloud-sync-now" type="button">☁️ 同步</button>
+        <button class="btn-sm" id="btn-open-profile" type="button">👥 切換 / 登入</button>
+        <button class="btn-sm hidden" id="btn-open-bank" type="button">📚 題庫管理</button>
+        <button class="btn-sm" id="btn-open-settings" type="button">⚙️ 設定</button>
+        <button class="btn-sm" id="btn-open-pwa" type="button">📱 加到主畫面</button>
+      </div>
+    </header>
+
+    <!-- 計分與狀態儀表板 -->
+    <section class="stats-grid" aria-label="遊戲統計">
+      <div class="stat-card">
+        <div class="stat-label">本局分數</div>
+        <div class="stat-value" id="stat-score">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">連對 (最高)</div>
+        <div class="stat-value" id="stat-streak">0 (0)</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">正確率</div>
+        <div class="stat-value" id="stat-accuracy">100%</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label" id="timer-label">計時</div>
+        <div class="stat-value" id="stat-timer">關閉</div>
+      </div>
+    </section>
+
+    <!-- 主遊戲區 -->
+    <main class="game-card" id="game-card">
+      <!-- 開始前畫面：20 關卡選擇 -->
+      <section class="start-screen" id="start-screen">
+        <h1 class="start-title">🧩 英文拼字 600 挑戰</h1>
+        <p class="small-note" id="start-subtitle" style="font-size:0.93rem;">
+          共 600 個單字依序分為 20 關（每關 30 字），每局優先抽取未答對單字共 15 題。
+        </p>
+        <div class="level-overview-bar" id="level-overview-bar">
+          <span class="pill" id="overview-cleared-pill">🚩 已通關: 0 / 20</span>
+          <span class="pill best" id="overview-stars-pill">⭐ 星星: 0 / 60</span>
+          <span class="pill sync-ok hidden" id="overview-allclear-pill">🎉 全部通關！自由選關已開啟</span>
+        </div>
+        <div class="level-grid" id="level-grid" aria-label="關卡選擇"></div>
+        <div class="star-rule-note">
+          <strong>解鎖與星星規則：</strong><br />
+          • <strong>過關解鎖下一關</strong>：達成「30 字全部答對過」＋「單局 15 題一次全對（0 錯誤、0 跳過）」。全破後可自由選關。<br />
+          • ⭐ 完成星：累計答對該關全部 30 字 ｜ ⭐ 正確率星：單局 15 題一次全對 ｜ ⭐ 挑戰星：<strong>全程隱藏提示</strong>或<strong>開啟計時</strong>下 15 題一次全對。
+        </div>
+      </section>
+
+      <!-- 作答中畫面（開始後僅顯示此區塊） -->
+      <div id="game-play-area" class="hidden">
+        <div class="card-header">
+          <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+            <button class="btn-sm" id="btn-quit-to-levels" type="button">← 回關卡</button>
+            <span class="progress-badge" id="level-badge">第 1 關</span>
+            <span class="progress-badge" id="progress-badge">第 1 / 15 題</span>
+            <span class="challenge-badge hidden" id="challenge-badge">⭐ 挑戰星資格中</span>
+          </div>
+          <div class="speech-controls">
+            <button class="btn-sm" id="btn-speak" type="button">🔊 發音</button>
+            <div class="speed-group" role="group" aria-label="語速切換">
+              <button class="speed-btn" data-rate="0.75" type="button">0.75x</button>
+              <button class="speed-btn active" data-rate="1" type="button">1.0x</button>
+              <button class="speed-btn" data-rate="1.2" type="button">1.2x</button>
+            </div>
+            <button class="btn-sm" id="btn-mute" type="button" aria-label="音效開關">🔔 音效開</button>
+          </div>
+        </div>
+
+        <div class="speech-fallback-msg" id="speech-fallback-msg">
+          ⚠️ 此裝置或瀏覽器不支援語音朗讀，請依中文提示拼字。
+        </div>
+
+        <!-- 提示區 -->
+        <div class="hint-box" id="hint-box">
+          <div class="hint-text" id="hint-text">載入中...</div>
+          <div class="hint-sub" id="hint-sub">點擊或拖曳下方字母方塊，拼出正確英文單字</div>
+        </div>
+
+        <!-- 答案區 -->
+        <div>
+          <div class="zone-label">
+            <span>✍️ 答案區（點擊退回 / 拖曳交換順序）</span>
+            <span id="word-length-label">0 字母</span>
+          </div>
+          <div class="tiles-zone answer-zone" id="answer-zone" aria-label="答案區"></div>
+        </div>
+
+        <!-- 回饋訊息 -->
+        <div class="feedback-banner" id="feedback-banner" role="status" aria-live="polite"></div>
+
+        <!-- 字母池 -->
+        <div>
+          <div class="zone-label">
+            <span>🔤 字母方塊區（點擊移入 / 拖曳放入指定格）</span>
+          </div>
+          <div class="tiles-zone pool-zone" id="pool-zone" aria-label="字母方塊區"></div>
+        </div>
+
+        <!-- 操作按鈕 -->
+        <div class="controls-row">
+          <button class="btn-secondary" id="btn-clear" type="button">🧹 清除</button>
+          <button class="btn-secondary" id="btn-reshuffle" type="button">🔀 重排</button>
+          <button class="btn-accent" id="btn-toggle-hint" type="button">💡 隱藏提示</button>
+          <button class="btn-primary" id="btn-check" type="button">✅ 檢查答案</button>
+          <button class="btn-secondary" id="btn-skip" type="button">⏭️ 跳過 / 下一題</button>
+        </div>
+      </div>
+
+      <!-- 結算畫面（15 題結束後顯示） -->
+      <section class="summary-screen hidden" id="summary-screen">
+        <h2 class="summary-title" id="summary-title">🎉 本局完成！</h2>
+        <div class="summary-grid" id="summary-grid"></div>
+        <div class="star-checklist" id="summary-star-checklist"></div>
+        <div class="review-list" id="summary-review-list"></div>
+        <div class="controls-row">
+          <button class="btn-start-big" id="btn-restart-game" type="button">▶️ 再挑戰本關</button>
+          <button class="btn-primary hidden" id="btn-next-level" type="button">➡️ 挑戰下一關</button>
+          <button class="btn-secondary" id="btn-back-home" type="button">🏠 返回關卡列表</button>
+        </div>
+      </section>
+
+      <!-- 底部快速選項 -->
+      <div class="options-bar">
+        <div class="small-note">每關 30 字・每局隨機 15 題（未答對優先）｜支援鍵盤輸入 A-Z、Backspace 退回、Enter 檢查</div>
+      </div>
+    </main>
+  </div>
+
+  <!-- 設定檔與多裝置同步 Modal -->
+  <div class="modal-backdrop" id="modal-profile" role="dialog" aria-modal="true" aria-labelledby="modal-profile-title">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 class="modal-title" id="modal-profile-title">👥 小朋友設定檔與多裝置同步</h2>
+        <button class="btn-sm" data-close="modal-profile" type="button">✕ 關閉</button>
+      </div>
+
+      <div class="form-group">
+        <label>現有設定檔（點擊切換）</label>
+        <div class="profile-list" id="profile-list"></div>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="form-group">
+        <label>建立新設定檔，或輸入既有「名稱 + 4位數 PIN」從雲端登入</label>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <input type="text" id="new-profile-name" placeholder="顯示名稱（例：小明）" maxlength="20" style="flex:1; min-width:140px;" />
+          <input type="text" id="new-profile-pin" placeholder="4位數PIN" maxlength="4" inputmode="numeric" style="width:110px;" />
+          <button class="btn-primary" id="btn-create-profile" type="button">☁️ 建立 / 登入</button>
+        </div>
+        <div class="small-note" id="cloud-sync-note">已啟用 Supabase 雲端自動同步：換裝置只要輸入相同名稱與 PIN，就會自動拉回 20 關進度與星星。</div>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="form-group">
+        <label>📤 匯出同步碼（帶到另一台裝置合併最高分）</label>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn-secondary" id="btn-export-sync" type="button">產生並複製同步碼</button>
+          <button class="btn-secondary" id="btn-download-sync" type="button">下載 .json 備份</button>
+        </div>
+        <textarea id="sync-export-text" readonly placeholder="點擊「產生並複製同步碼」後會顯示於此..."></textarea>
+      </div>
+
+      <div class="form-group">
+        <label>📥 匯入同步碼 / 檔案（採 Math.max 合併取最大值，不覆蓋高分）</label>
+        <textarea id="sync-import-text" placeholder="貼上 SW1:... 同步碼，或選擇下方 .json 檔案匯入"></textarea>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+          <button class="btn-primary" id="btn-import-sync" type="button">匯入並合併</button>
+          <input type="file" id="sync-file-input" accept=".json,application/json" style="font-size:0.84rem;" />
+        </div>
+        <div class="small-note" id="sync-feedback"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 題庫管理 Modal -->
+  <div class="modal-backdrop" id="modal-bank" role="dialog" aria-modal="true" aria-labelledby="modal-bank-title">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 class="modal-title" id="modal-bank-title">📚 自訂題庫管理</h2>
+        <button class="btn-sm" data-close="modal-bank" type="button">✕ 關閉</button>
+      </div>
+
+      <div class="small-note">
+        目前題庫共 <strong id="bank-count-label">0</strong> 題（儲存在目前設定檔中）。<br />
+        支援三種方式：<br />
+        1. <strong>Excel 直接複製貼上</strong>：在 Excel 選取「單字」與「中文提示」兩欄複製後直接貼入下方。<br />
+        2. <strong>匯入 Excel 另存的 CSV 檔</strong>：支援 <code>.csv</code> / <code>.txt</code> / <code>.json</code>。<br />
+        3. <strong>手動輸入</strong>：每行 <code>WORD,中文提示</code> 或 JSON 陣列 <code>[{"word":"TIGER","hint":"名詞：老虎"}]</code>。
+      </div>
+
+      <div class="form-group">
+        <label for="bank-file-input">📂 從檔案匯入（Excel 另存 UTF-8 CSV / TXT / JSON）</label>
+        <input type="file" id="bank-file-input" accept=".csv,.txt,.json,text/csv,text/plain,application/json" style="font-size:0.84rem;" />
+      </div>
+
+      <div class="form-group">
+        <label for="bank-textarea">貼上自訂題庫內容</label>
+        <textarea id="bank-textarea" placeholder="APPLE,名詞：蘋果&#10;BANANA,名詞：香蕉&#10;或直接從 Excel 複製兩欄貼上"></textarea>
+      </div>
+
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button class="btn-primary" id="btn-save-bank" type="button">💾 驗證並儲存題庫</button>
+        <button class="btn-secondary" id="btn-export-bank-json" type="button">📤 匯出目前題庫 JSON</button>
+        <button class="btn-danger" id="btn-restore-bank" type="button">🔄 還原預設題庫</button>
+      </div>
+      <div class="small-note" id="bank-feedback"></div>
+    </div>
+  </div>
+
+  <!-- 遊戲設定 Modal -->
+  <div class="modal-backdrop" id="modal-settings" role="dialog" aria-modal="true" aria-labelledby="modal-settings-title">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 class="modal-title" id="modal-settings-title">⚙️ 計時與計分設定</h2>
+        <button class="btn-sm" data-close="modal-settings" type="button">✕ 關閉</button>
+      </div>
+
+      <div class="form-group">
+        <label for="sel-timer-mode">計時模式</label>
+        <select id="sel-timer-mode">
+          <option value="off">關閉計時</option>
+          <option value="per_word">每題倒數計時</option>
+          <option value="session">整局倒數計時</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="sel-timer-seconds">倒數秒數</label>
+        <select id="sel-timer-seconds">
+          <option value="20">20 秒（每題推薦）</option>
+          <option value="30" selected>30 秒</option>
+          <option value="45">45 秒</option>
+          <option value="60">60 秒</option>
+          <option value="120">120 秒（整局推薦）</option>
+          <option value="180">180 秒（整局推薦）</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="sel-wrong-penalty">答錯扣分設定</label>
+        <select id="sel-wrong-penalty">
+          <option value="0">答錯不扣分（0 分）</option>
+          <option value="10">扣少量緩衝分（-10 分，最低 0 分）</option>
+        </select>
+      </div>
+
+      <button class="btn-primary" id="btn-apply-settings" type="button">套用並重新開始本局</button>
+    </div>
+  </div>
+
+  <!-- 加到主畫面說明 Modal -->
+  <div class="modal-backdrop" id="modal-pwa" role="dialog" aria-modal="true" aria-labelledby="modal-pwa-title">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 class="modal-title" id="modal-pwa-title">📱 加到主畫面（iPad / 手機）</h2>
+        <button class="btn-sm" data-close="modal-pwa" type="button">✕ 關閉</button>
+      </div>
+      <div class="small-note" style="font-size:0.92rem;">
+        <p><strong>iPad / iPhone (Safari)：</strong></p>
+        <ol>
+          <li>點擊瀏覽器上方或下方的 <strong>分享按鈕（方框加向上箭頭）</strong>。</li>
+          <li>向下滑動選單，點擊 <strong>「加入主畫面」</strong>。</li>
+          <li>點擊右上角 <strong>「新增」</strong>，即可像 App 一樣全螢幕遊玩！</li>
+        </ol>
+        <p><strong>Android (Chrome)：</strong></p>
+        <ol>
+          <li>點擊右上角 <strong>「⋮」選單</strong>。</li>
+          <li>選擇 <strong>「加到主畫面」</strong> 或 <strong>「安裝應用程式」</strong>。</li>
+        </ol>
+        <p>💡 本遊戲為單檔免後端網頁，所有進度保存在裝置本機；跨裝置遊玩可使用「切換 / 同步」中的同步碼合併最高分。</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* =========================================================================
+       1. 狀態管理 (State Management)
+       ========================================================================= */
+    const STORAGE_KEY = 'spellwords_ele600_v1';
+
+    // Supabase 雲端自動同步設定（僅使用公開的 publishable key）
+    const SUPABASE_URL = 'https://easurlibzkzfivuxpocz.supabase.co';
+    const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_o7a5IFqDutxL_h5YuQlCdQ_wsdcUG1g';
+
+    const DEFAULT_WORD_BANK = [{"id":1,"word":"A","zh":"一個（an）","pos":"冠詞","orig":"a(an)"},{"id":2,"word":"AGE","zh":"年齡","pos":"名詞"},{"id":3,"word":"ACT","zh":"扮演","pos":"動詞"},{"id":4,"word":"AFTERNOON","zh":"下午","pos":"名詞"},{"id":5,"word":"AGAIN","zh":"再一次","pos":"副詞"},{"id":6,"word":"AIR","zh":"空氣","pos":"名詞"},{"id":7,"word":"AIRPLANE","zh":"飛機","pos":"名詞"},{"id":8,"word":"ALL","zh":"全部","pos":"形容詞"},{"id":9,"word":"ALSO","zh":"也","pos":"副詞"},{"id":10,"word":"AND","zh":"和","pos":"連接詞"},{"id":11,"word":"ANGRY","zh":"生氣的","pos":"形容詞"},{"id":12,"word":"ANIMAL","zh":"動物","pos":"名詞"},{"id":13,"word":"ANSWER","zh":"答案","pos":"名詞"},{"id":14,"word":"ANT","zh":"螞蟻","pos":"名詞"},{"id":15,"word":"ANY","zh":"任何的","pos":"形容詞"},{"id":16,"word":"APPLE","zh":"蘋果","pos":"名詞"},{"id":17,"word":"APRIL","zh":"四月","pos":"名詞"},{"id":18,"word":"AIRPORT","zh":"機場","pos":"名詞"},{"id":19,"word":"ART","zh":"美術","pos":"名詞"},{"id":20,"word":"AT","zh":"在 ... 地點","pos":"介係詞"},{"id":21,"word":"ASK","zh":"問","pos":"動詞"},{"id":22,"word":"ARM","zh":"手臂","pos":"名詞"},{"id":23,"word":"AUGUST","zh":"八月","pos":"名詞"},{"id":24,"word":"BABY","zh":"嬰兒","pos":"名詞"},{"id":25,"word":"BACK","zh":"背部 後面","pos":"名詞"},{"id":26,"word":"BAD","zh":"壞的","pos":"形容詞"},{"id":27,"word":"BAG","zh":"袋子","pos":"名詞"},{"id":28,"word":"BANANA","zh":"香蕉","pos":"名詞"},{"id":29,"word":"BANK","zh":"銀行","pos":"名詞"},{"id":30,"word":"BASEBALL","zh":"棒球","pos":"名詞"},{"id":31,"word":"BASKET","zh":"籃子","pos":"名詞"},{"id":32,"word":"BASKETBALL","zh":"籃球","pos":"名詞"},{"id":33,"word":"BAT","zh":"球棒 蝙蝠","pos":"名詞"},{"id":34,"word":"BATH","zh":"洗澡","pos":"名詞"},{"id":35,"word":"BATHROOM","zh":"浴室廁所","pos":"名詞"},{"id":36,"word":"BE","zh":"是","pos":"動詞"},{"id":37,"word":"BED","zh":"床","pos":"名詞"},{"id":38,"word":"BEDROOM","zh":"臥房","pos":"名詞"},{"id":39,"word":"BEE","zh":"蜜蜂","pos":"名詞"},{"id":40,"word":"BELL","zh":"鈴","pos":"名詞"},{"id":41,"word":"BICYCLE","zh":"腳踏車（bike）","pos":"名詞","orig":"bicycle (bike)"},{"id":42,"word":"BIG","zh":"大的","pos":"形容詞"},{"id":43,"word":"BIRD","zh":"鳥","pos":"名詞"},{"id":44,"word":"BIRTHDAY","zh":"生日","pos":"名詞"},{"id":45,"word":"BLACK","zh":"黑色的","pos":"形容詞"},{"id":46,"word":"BLUE","zh":"藍色的","pos":"形容詞"},{"id":47,"word":"BOAT","zh":"小船","pos":"名詞"},{"id":48,"word":"BODY","zh":"身體","pos":"名詞"},{"id":49,"word":"BOOK","zh":"書本","pos":"名詞"},{"id":50,"word":"BOOKSTORE","zh":"書店","pos":"名詞"},{"id":51,"word":"BOTH","zh":"兩者 都 ( )","pos":"副詞"},{"id":52,"word":"BOTTOM","zh":"底部","pos":"名詞"},{"id":53,"word":"BOWL","zh":"碗","pos":"名詞"},{"id":54,"word":"BOX","zh":"箱","pos":"名詞"},{"id":55,"word":"BOY","zh":"男孩","pos":"名詞"},{"id":56,"word":"BRAVE","zh":"勇敢","pos":"形容詞"},{"id":57,"word":"BREAD","zh":"麵包","pos":"名詞"},{"id":58,"word":"BREAK","zh":"打破","pos":"動詞"},{"id":59,"word":"BREAKFAST","zh":"早餐","pos":"名詞"},{"id":60,"word":"BROTHER","zh":"兄 弟","pos":"名詞"},{"id":61,"word":"BROWN","zh":"棕色的","pos":"形容詞"},{"id":62,"word":"BUG","zh":"小蟲","pos":"名詞"},{"id":63,"word":"BUILD","zh":"建造","pos":"動詞"},{"id":64,"word":"BUS","zh":"公車","pos":"名詞"},{"id":65,"word":"BUSY","zh":"忙碌的","pos":"形容詞"},{"id":66,"word":"BUT","zh":"但是","pos":"連接詞"},{"id":67,"word":"BUTTER","zh":"奶油","pos":"名詞"},{"id":68,"word":"BUTTERFLY","zh":"蝴蝶","pos":"名詞"},{"id":69,"word":"BUY","zh":"買","pos":"動詞"},{"id":70,"word":"BY","zh":"經由","pos":"介系詞"},{"id":71,"word":"CAKE","zh":"蛋糕","pos":"名詞"},{"id":72,"word":"CALL","zh":"喊 打電話","pos":"動詞"},{"id":73,"word":"CAMP","zh":"露營","pos":"動詞"},{"id":74,"word":"CAN","zh":"能; 會","pos":"助動詞"},{"id":75,"word":"CANDY","zh":"糖果","pos":"名詞"},{"id":76,"word":"CAP","zh":"無邊便帽 蓋子","pos":"名詞"},{"id":77,"word":"CAR","zh":"汽車","pos":"名詞"},{"id":78,"word":"CARD","zh":"卡片","pos":"名詞"},{"id":79,"word":"CARE","zh":"關心; 照顧","pos":"動詞"},{"id":80,"word":"CAREFUL","zh":"小心的","pos":"形容詞"},{"id":81,"word":"CASE","zh":"盒子 案件","pos":"名詞"},{"id":82,"word":"CAT","zh":"貓","pos":"名詞"},{"id":83,"word":"CATCH","zh":"接 捕獲","pos":"動詞"},{"id":84,"word":"CENTER","zh":"中心","pos":"名詞"},{"id":85,"word":"CHAIR","zh":"椅子","pos":"名詞"},{"id":86,"word":"CHECK","zh":"檢查","pos":"動詞"},{"id":87,"word":"CHICKEN","zh":"雞; 雞肉","pos":"名詞"},{"id":88,"word":"CHILD","zh":"小孩","pos":"名詞"},{"id":89,"word":"CHRISTMAS","zh":"耶誕節","pos":"名詞"},{"id":90,"word":"CHURCH","zh":"教堂","pos":"名詞"},{"id":91,"word":"CITY","zh":"都市","pos":"名詞"},{"id":92,"word":"CLASS","zh":"班級 階級","pos":"名詞"},{"id":93,"word":"CLEAN","zh":"乾淨的 打掃","pos":"形容詞 動詞 /"},{"id":94,"word":"CLEAR","zh":"清楚的","pos":"形容詞"},{"id":95,"word":"CLIMB","zh":"攀登","pos":"動詞"},{"id":96,"word":"CLOCK","zh":"鐘","pos":"名詞"},{"id":97,"word":"CLOSE","zh":"近的; 關上","pos":"形容詞 / 動詞"},{"id":98,"word":"CLOUD","zh":"雲","pos":"名詞"},{"id":99,"word":"CLOUDY","zh":"陰天的","pos":"形容詞"},{"id":100,"word":"COAT","zh":"外套","pos":"名詞"},{"id":101,"word":"COFFEE","zh":"咖啡","pos":"名詞"},{"id":102,"word":"COLD","zh":"寒冷的 感冒","pos":"形容詞 名詞 /"},{"id":103,"word":"COLOR","zh":"顏色","pos":"名詞"},{"id":104,"word":"COME","zh":"到來","pos":"動詞"},{"id":105,"word":"COOK","zh":"煮 廚師","pos":"動詞 名詞 /"},{"id":106,"word":"COOKIE","zh":"餅乾","pos":"名詞"},{"id":107,"word":"COOL","zh":"涼快的 酷","pos":"形容詞"},{"id":108,"word":"COW","zh":"母牛","pos":"名詞"},{"id":109,"word":"CRY","zh":"哭叫","pos":"動詞"},{"id":110,"word":"CUP","zh":"杯子","pos":"名詞"},{"id":111,"word":"CUT","zh":"剪 切","pos":"動詞"},{"id":112,"word":"CUTE","zh":"可愛的","pos":"形容詞"},{"id":113,"word":"DANCE","zh":"跳舞","pos":"動詞"},{"id":114,"word":"DATE","zh":"日期","pos":"名詞"},{"id":115,"word":"DAY","zh":"日","pos":"名詞"},{"id":116,"word":"DEAR","zh":"親愛的","pos":"形容詞"},{"id":117,"word":"DECEMBER","zh":"十二月","pos":"名詞"},{"id":118,"word":"DEEP","zh":"深的","pos":"形容詞"},{"id":119,"word":"DESK","zh":"書桌","pos":"名詞"},{"id":120,"word":"DIE","zh":"死; 骰子","pos":"動詞 名詞 /"},{"id":121,"word":"DIG","zh":"挖掘","pos":"動詞"},{"id":122,"word":"DININGROOM","zh":"飯廳","pos":"名詞","orig":"dining room"},{"id":123,"word":"DINNER","zh":"晚餐","pos":"名詞"},{"id":124,"word":"DIRTY","zh":"骯髒的","pos":"形容詞"},{"id":125,"word":"DISH","zh":"盤子","pos":"名詞"},{"id":126,"word":"DO","zh":"做","pos":"動詞"},{"id":127,"word":"DOCTOR","zh":"醫生","pos":"名詞"},{"id":128,"word":"DOG","zh":"狗","pos":"名詞"},{"id":129,"word":"DOLL","zh":"洋娃娃","pos":"名詞"},{"id":130,"word":"DOLLAR","zh":"美元","pos":"名詞"},{"id":131,"word":"DOOR","zh":"門","pos":"名詞"},{"id":132,"word":"DOWN","zh":"向下","pos":"副詞"},{"id":133,"word":"DRAW","zh":"畫","pos":"動詞"},{"id":134,"word":"DREAM","zh":"夢","pos":"名詞"},{"id":135,"word":"DRESS","zh":"洋裝","pos":"名詞"},{"id":136,"word":"DRINK","zh":"喝","pos":"動詞"},{"id":137,"word":"DRIVE","zh":"開車","pos":"動詞"},{"id":138,"word":"DRIVER","zh":"司機","pos":"名詞"},{"id":139,"word":"DRY","zh":"乾的","pos":"形容詞"},{"id":140,"word":"DUCK","zh":"鴨","pos":"名詞"},{"id":141,"word":"EAR","zh":"耳朵","pos":"名詞"},{"id":142,"word":"EASY","zh":"容易的","pos":"形容詞"},{"id":143,"word":"EAT","zh":"吃","pos":"動詞"},{"id":144,"word":"EGG","zh":"蛋","pos":"名詞"},{"id":145,"word":"EIGHT","zh":"八","pos":"名詞"},{"id":146,"word":"EIGHTEEN","zh":"十八","pos":"名詞"},{"id":147,"word":"EIGHTY","zh":"八十","pos":"名詞"},{"id":148,"word":"ELEPHANT","zh":"大象","pos":"名詞"},{"id":149,"word":"ELEVEN","zh":"十一","pos":"名詞"},{"id":150,"word":"EMAIL","zh":"電子郵件","pos":"名詞","orig":"e-mail"},{"id":151,"word":"END","zh":"結束 盡頭 結局;","pos":"動詞 名詞 /"},{"id":152,"word":"EVENING","zh":"傍晚","pos":"名詞"},{"id":153,"word":"EVERY","zh":"每一個的","pos":"形容詞"},{"id":154,"word":"EYE","zh":"眼睛","pos":"名詞"},{"id":155,"word":"FACE","zh":"臉","pos":"名詞"},{"id":156,"word":"FALL","zh":"秋天","pos":"名詞"},{"id":157,"word":"FAN","zh":"風扇 粉絲","pos":"名詞"},{"id":158,"word":"FAR","zh":"遠的","pos":"形容詞"},{"id":159,"word":"FARM","zh":"農場","pos":"名詞"},{"id":160,"word":"FARMER","zh":"農夫","pos":"名詞"},{"id":161,"word":"FAST","zh":"快的","pos":"形容詞"},{"id":162,"word":"FAT","zh":"胖的","pos":"形容詞"},{"id":163,"word":"FATHER","zh":"父親","pos":"名詞"},{"id":164,"word":"FEBRUARY","zh":"二月","pos":"名詞"},{"id":165,"word":"FEEL","zh":"感覺","pos":"動詞"},{"id":166,"word":"FIFTEEN","zh":"十五","pos":"名詞"},{"id":167,"word":"FIFTY","zh":"五十","pos":"名詞"},{"id":168,"word":"FILE","zh":"檔案","pos":"名詞"},{"id":169,"word":"FIRE","zh":"火","pos":"名詞"},{"id":170,"word":"FISH","zh":"魚","pos":"名詞"},{"id":171,"word":"FIVE","zh":"五","pos":"名詞"},{"id":172,"word":"FLOWER","zh":"花","pos":"名詞"},{"id":173,"word":"FLY","zh":"飛","pos":"動詞"},{"id":174,"word":"FOLLOW","zh":"跟隨","pos":"動詞"},{"id":175,"word":"FOOD","zh":"⻝物","pos":"名詞"},{"id":176,"word":"FOOT","zh":"腳","pos":"名詞"},{"id":177,"word":"FOOL","zh":"傻子","pos":"名詞"},{"id":178,"word":"FOR","zh":"為了","pos":"介系詞"},{"id":179,"word":"FORK","zh":"叉子","pos":"名詞"},{"id":180,"word":"FORTY","zh":"四十","pos":"名詞"},{"id":181,"word":"FOUR","zh":"四","pos":"名詞"},{"id":182,"word":"FOURTEEN","zh":"十四","pos":"名詞"},{"id":183,"word":"FREE","zh":"免費的","pos":"形容詞"},{"id":184,"word":"FRIDAY","zh":"星期五","pos":"名詞"},{"id":185,"word":"FRIEND","zh":"朋友","pos":"名詞"},{"id":186,"word":"FRIENDLY","zh":"友善的","pos":"形容詞"},{"id":187,"word":"FROG","zh":"⻘蛙","pos":"名詞"},{"id":188,"word":"FROM","zh":"從","pos":"介系詞"},{"id":189,"word":"FRONT","zh":"前面的","pos":"形容詞"},{"id":190,"word":"FRUIT","zh":"水果","pos":"名詞"},{"id":191,"word":"FULL","zh":"飽的 滿的","pos":"形容詞"},{"id":192,"word":"FUN","zh":"樂趣","pos":"名詞"},{"id":193,"word":"FUNNY","zh":"可笑的","pos":"形容詞"},{"id":194,"word":"GAME","zh":"遊戲","pos":"名詞"},{"id":195,"word":"GARDEN","zh":"花園","pos":"名詞"},{"id":196,"word":"GAS","zh":"瓦斯; 汽油","pos":"名詞"},{"id":197,"word":"GET","zh":"得到","pos":"動詞"},{"id":198,"word":"GIFT","zh":"禮物","pos":"名詞"},{"id":199,"word":"GIRL","zh":"女孩","pos":"名詞"},{"id":200,"word":"GIVE","zh":"給","pos":"動詞"},{"id":201,"word":"GLASS","zh":"玻璃 玻璃杯","pos":"名詞"},{"id":202,"word":"GLASSES","zh":"眼鏡","pos":"名詞"},{"id":203,"word":"GLUE","zh":"黏住 膠水","pos":"動詞 名詞 /"},{"id":204,"word":"GO","zh":"去","pos":"動詞"},{"id":205,"word":"GOAT","zh":"山羊","pos":"名詞"},{"id":206,"word":"GOLF","zh":"高爾夫","pos":"名詞"},{"id":207,"word":"GOOD","zh":"好的","pos":"形容詞"},{"id":208,"word":"GOODBYE","zh":"再見","pos":"感歎詞"},{"id":209,"word":"GRANDFATHER","zh":"祖父","pos":"名詞"},{"id":210,"word":"GRANDMOTHER","zh":"祖母","pos":"名詞"},{"id":211,"word":"GRASS","zh":"草","pos":"名詞"},{"id":212,"word":"GRAY","zh":"灰色的","pos":"形容詞"},{"id":213,"word":"GREAT","zh":"很棒","pos":"形容詞"},{"id":214,"word":"GREEN","zh":"綠色的","pos":"形容詞"},{"id":215,"word":"GRAPE","zh":"葡萄","pos":"名詞"},{"id":216,"word":"GYM","zh":"體育館","pos":"名詞"},{"id":217,"word":"HAIR","zh":"頭髮","pos":"名詞"},{"id":218,"word":"HALF","zh":"一半","pos":"名詞"},{"id":219,"word":"HAM","zh":"火腿","pos":"名詞"},{"id":220,"word":"HAMBURGER","zh":"漢堡","pos":"名詞"},{"id":221,"word":"HAND","zh":"手","pos":"名詞"},{"id":222,"word":"HAPPY","zh":"快樂的","pos":"形容詞"},{"id":223,"word":"HARD","zh":"硬的; 難的","pos":"形容詞"},{"id":224,"word":"HAT","zh":"帽子","pos":"名詞"},{"id":225,"word":"HAVE","zh":"有","pos":"動詞"},{"id":226,"word":"HE","zh":"他","pos":"代名詞"},{"id":227,"word":"HEAD","zh":"頭","pos":"名詞"},{"id":228,"word":"HELLO","zh":"哈囉","pos":"感歎詞"},{"id":229,"word":"HELP","zh":"幫忙","pos":"動詞"},{"id":230,"word":"HEN","zh":"母雞","pos":"名詞"},{"id":231,"word":"HERE","zh":"在這裡","pos":"副詞"},{"id":232,"word":"HIGH","zh":"高的","pos":"形容詞"},{"id":233,"word":"HIKE","zh":"健行","pos":"動詞"},{"id":234,"word":"HILL","zh":"小山丘陵","pos":"名詞"},{"id":235,"word":"HIT","zh":"打","pos":"動詞"},{"id":236,"word":"HOLD","zh":"拿著","pos":"動詞"},{"id":237,"word":"HOME","zh":"家","pos":"名詞"},{"id":238,"word":"HOMEWORK","zh":"家庭作業","pos":"名詞"},{"id":239,"word":"HORSE","zh":"馬","pos":"名詞"},{"id":240,"word":"HOT","zh":"熱的","pos":"形容詞"},{"id":241,"word":"HOTDOG","zh":"熱狗","pos":"名詞","orig":"hot dog"},{"id":242,"word":"HOUSE","zh":"房子","pos":"名詞"},{"id":243,"word":"HOW","zh":"如何","pos":"副詞"},{"id":244,"word":"HUNDRED","zh":"百","pos":"名詞"},{"id":245,"word":"HUNGRY","zh":"餓的","pos":"形容詞"},{"id":246,"word":"HURT","zh":"傷害","pos":"動詞"},{"id":247,"word":"I","zh":"我","pos":"代名詞"},{"id":248,"word":"ICE","zh":"冰","pos":"名詞"},{"id":249,"word":"ICECREAM","zh":"冰淇淋","pos":"名詞","orig":"ice cream"},{"id":250,"word":"IDEA","zh":"主意","pos":"名詞"},{"id":251,"word":"IF","zh":"如果","pos":"連接詞"},{"id":252,"word":"IN","zh":"在 ...... 之內","pos":"介系詞"},{"id":253,"word":"INTO","zh":"進入","pos":"介系詞"},{"id":254,"word":"IT","zh":"它","pos":"代名詞"},{"id":255,"word":"JACKET","zh":"夾克","pos":"名詞"},{"id":256,"word":"JANUARY","zh":"一月","pos":"名詞"},{"id":257,"word":"JOB","zh":"職業; 工作","pos":"名詞"},{"id":258,"word":"JOG","zh":"慢跑","pos":"動詞"},{"id":259,"word":"JOIN","zh":"加入","pos":"動詞"},{"id":260,"word":"JOKE","zh":"笑話","pos":"名詞"},{"id":261,"word":"JOY","zh":"歡喜","pos":"名詞"},{"id":262,"word":"JUICE","zh":"果汁","pos":"名詞"},{"id":263,"word":"JULY","zh":"七月","pos":"名詞"},{"id":264,"word":"JUMP","zh":"跳躍","pos":"動詞"},{"id":265,"word":"JUNE","zh":"六月","pos":"名詞"},{"id":266,"word":"JUST","zh":"剛才","pos":"副詞"},{"id":267,"word":"KEY","zh":"鑰匙","pos":"名詞"},{"id":268,"word":"KICK","zh":"踢","pos":"動詞"},{"id":269,"word":"KID","zh":"小孩","pos":"名詞"},{"id":270,"word":"KANGAROO","zh":"袋鼠","pos":"名詞"},{"id":271,"word":"KING","zh":"國王","pos":"名詞"},{"id":272,"word":"KISS","zh":"親吻","pos":"動詞"},{"id":273,"word":"KITCHEN","zh":"廚房","pos":"名詞"},{"id":274,"word":"KITE","zh":"風箏","pos":"名詞"},{"id":275,"word":"KNEE","zh":"膝蓋","pos":"名詞"},{"id":276,"word":"KNOW","zh":"知道","pos":"動詞"},{"id":277,"word":"LAKE","zh":"湖","pos":"名詞"},{"id":278,"word":"LAMP","zh":"檯燈","pos":"名詞"},{"id":279,"word":"LAND","zh":"登陸; 陸地","pos":"動詞 / 名詞"},{"id":280,"word":"LARGE","zh":"大的","pos":"形容詞"},{"id":281,"word":"LATE","zh":"遲到 晚","pos":"副詞"},{"id":282,"word":"LAUGH","zh":"笑","pos":"動詞"},{"id":283,"word":"LAZY","zh":"懶惰的","pos":"形容詞"},{"id":284,"word":"LEFT","zh":"左邊的","pos":"形容詞"},{"id":285,"word":"LEG","zh":"腿","pos":"名詞"},{"id":286,"word":"LEMON","zh":"檸檬","pos":"名詞"},{"id":287,"word":"LESSON","zh":"課程","pos":"名詞"},{"id":288,"word":"LET","zh":"讓","pos":"動詞"},{"id":289,"word":"LEVEL","zh":"水平線 程度","pos":"名詞"},{"id":290,"word":"LETTER","zh":"信 字母","pos":"名詞"},{"id":291,"word":"LIBRARY","zh":"圖書館","pos":"名詞"},{"id":292,"word":"LIKE","zh":"喜歡","pos":"動詞"},{"id":293,"word":"LINE","zh":"線 隊伍","pos":"名詞"},{"id":294,"word":"LION","zh":"獅子","pos":"名詞"},{"id":295,"word":"LIP","zh":"嘴唇","pos":"名詞"},{"id":296,"word":"LISTEN","zh":"傾聽","pos":"動詞"},{"id":297,"word":"LITTLE","zh":"一點點","pos":"副詞"},{"id":298,"word":"LIVE","zh":"居住","pos":"動詞"},{"id":299,"word":"LIVINGROOM","zh":"客廳","pos":"名詞","orig":"living room"},{"id":300,"word":"LONG","zh":"⻑的","pos":"形容詞"},{"id":301,"word":"LOOK","zh":"看","pos":"動詞"},{"id":302,"word":"LOVE","zh":"愛","pos":"名詞"},{"id":303,"word":"LOW","zh":"低的","pos":"形容詞"},{"id":304,"word":"LUCKY","zh":"幸運的","pos":"形容詞"},{"id":305,"word":"LUNCH","zh":"午餐","pos":"名詞"},{"id":306,"word":"MAD","zh":"發狂的","pos":"形容詞"},{"id":307,"word":"MAIL","zh":"寄信; 信件","pos":"動詞 名詞 /"},{"id":308,"word":"MAILMAN","zh":"郵差","pos":"名詞"},{"id":309,"word":"MAKE","zh":"製造","pos":"動詞"},{"id":310,"word":"MAN","zh":"男人","pos":"名詞"},{"id":311,"word":"MANY","zh":"很多的","pos":"形容詞"},{"id":312,"word":"MAP","zh":"地圖","pos":"名詞"},{"id":313,"word":"MARCH","zh":"三月","pos":"名詞"},{"id":314,"word":"MARKER","zh":"馬克筆","pos":"名詞"},{"id":315,"word":"MARKET","zh":"市場","pos":"名詞"},{"id":316,"word":"MASK","zh":"面具; 口罩","pos":"名詞"},{"id":317,"word":"MATH","zh":"數學","pos":"動詞"},{"id":318,"word":"MAY","zh":"可能","pos":"助動詞"},{"id":319,"word":"MAY","zh":"五月","pos":"名詞"},{"id":320,"word":"MAYBE","zh":"也許","pos":"副詞"},{"id":321,"word":"MEAT","zh":"肉類","pos":"名詞"},{"id":322,"word":"MEET","zh":"遇見","pos":"動詞"},{"id":323,"word":"METRO","zh":"地鐵","pos":"名詞"},{"id":324,"word":"MILK","zh":"牛奶","pos":"名詞"},{"id":325,"word":"MIND","zh":"介意 心智","pos":"動詞 / 名詞"},{"id":326,"word":"MISS","zh":"小姐","pos":"名詞"},{"id":327,"word":"MONDAY","zh":"星期一","pos":"名詞"},{"id":328,"word":"MONEY","zh":"錢","pos":"名詞"},{"id":329,"word":"MONKEY","zh":"猴子","pos":"名詞"},{"id":330,"word":"MOON","zh":"月亮","pos":"名詞"},{"id":331,"word":"MOP","zh":"拖洗 拖把","pos":"動詞 / 名詞"},{"id":332,"word":"MORE","zh":"更多的","pos":"形容詞"},{"id":333,"word":"MORNING","zh":"早晨","pos":"名詞"},{"id":334,"word":"MOTHER","zh":"母親","pos":"名詞"},{"id":335,"word":"MOUSE","zh":"老鼠 滑鼠","pos":"名詞"},{"id":336,"word":"MOUTH","zh":"嘴巴","pos":"名詞"},{"id":337,"word":"MOVIE","zh":"電影","pos":"名詞"},{"id":338,"word":"MR","zh":"先生","pos":"縮寫","orig":"Mr."},{"id":339,"word":"MRS","zh":"太太","pos":"縮寫","orig":"Mrs."},{"id":340,"word":"MS","zh":"女士","pos":"縮寫","orig":"Ms."},{"id":341,"word":"MUCH","zh":"很多的","pos":"形容詞"},{"id":342,"word":"MUD","zh":"泥巴","pos":"名詞"},{"id":343,"word":"MUSIC","zh":"音樂","pos":"名詞"},{"id":344,"word":"MUST","zh":"必須","pos":"助動詞"},{"id":345,"word":"NAME","zh":"名字","pos":"名詞"},{"id":346,"word":"NEAR","zh":"接近","pos":"介系詞"},{"id":347,"word":"NECK","zh":"脖子","pos":"名詞"},{"id":348,"word":"NEED","zh":"需要","pos":"動詞"},{"id":349,"word":"NEW","zh":"新的","pos":"形容詞"},{"id":350,"word":"NERVOUS","zh":"緊張的","pos":"形容詞"},{"id":351,"word":"NEXT","zh":"下一個","pos":"形容詞"},{"id":352,"word":"NICE","zh":"好的","pos":"形容詞"},{"id":353,"word":"NIGHT","zh":"夜晚","pos":"名詞"},{"id":354,"word":"NINE","zh":"九","pos":"名詞"},{"id":355,"word":"NINETEEN","zh":"十九","pos":"名詞"},{"id":356,"word":"NINETY","zh":"九十","pos":"名詞"},{"id":357,"word":"NO","zh":"沒有","pos":"形容詞"},{"id":358,"word":"NOODLE","zh":"麵","pos":"名詞"},{"id":359,"word":"NOON","zh":"中午","pos":"名詞"},{"id":360,"word":"NOSE","zh":"鼻子","pos":"名詞"},{"id":361,"word":"NOT","zh":"不","pos":"副詞"},{"id":362,"word":"NOTE","zh":"筆記","pos":"名詞"},{"id":363,"word":"NOTEBOOK","zh":"筆記本","pos":"名詞"},{"id":364,"word":"NOVEMBER","zh":"十一月","pos":"名詞"},{"id":365,"word":"NOW","zh":"現在","pos":"副詞"},{"id":366,"word":"NUMBER","zh":"號碼 數字","pos":"名詞"},{"id":367,"word":"NURSE","zh":"護士","pos":"名詞"},{"id":368,"word":"OCLOCK","zh":"點鐘","pos":"名詞","orig":"o'clock"},{"id":369,"word":"OCTOBER","zh":"十月","pos":"名詞"},{"id":370,"word":"OF","zh":"... 的; 屬於","pos":"介系詞"},{"id":371,"word":"OFF","zh":"關","pos":"形容詞"},{"id":372,"word":"OFFICE","zh":"辦公室","pos":"名詞"},{"id":373,"word":"OIL","zh":"油","pos":"名詞"},{"id":374,"word":"OLD","zh":"年老的","pos":"形容詞"},{"id":375,"word":"ON","zh":"在 上面 ...","pos":"介系詞"},{"id":376,"word":"ONE","zh":"一","pos":"名詞"},{"id":377,"word":"ONLY","zh":"只","pos":"副詞"},{"id":378,"word":"OPEN","zh":"打開","pos":"動詞"},{"id":379,"word":"OR","zh":"或","pos":"連接詞"},{"id":380,"word":"ORANGE","zh":"橙色的; 柳橙","pos":"形容詞 名詞 /"},{"id":381,"word":"OUT","zh":"在外的","pos":"形容詞"},{"id":382,"word":"OUTSIDE","zh":"外面","pos":"名詞"},{"id":383,"word":"OVER","zh":"在上方","pos":"副詞"},{"id":384,"word":"PARENTS","zh":"雙親","pos":"名詞"},{"id":385,"word":"PAGE","zh":"頁","pos":"名詞"},{"id":386,"word":"PAINT","zh":"畫圖 油漆","pos":"動詞 / 名詞"},{"id":387,"word":"PANTS","zh":"褲子","pos":"名詞"},{"id":388,"word":"PAPER","zh":"紙張","pos":"名詞"},{"id":389,"word":"PARK","zh":"停放車輛; 公園","pos":"動詞 / 名詞"},{"id":390,"word":"PART","zh":"部份","pos":"名詞"},{"id":391,"word":"PARTY","zh":"派對","pos":"名詞"},{"id":392,"word":"PASS","zh":"及格","pos":"動詞"},{"id":393,"word":"PAY","zh":"付錢","pos":"動詞"},{"id":394,"word":"PE","zh":"體育","pos":"縮寫"},{"id":395,"word":"PEN","zh":"原子筆","pos":"名詞"},{"id":396,"word":"PENCIL","zh":"鉛筆","pos":"名詞"},{"id":397,"word":"PET","zh":"寵物","pos":"名詞"},{"id":398,"word":"PHOTO","zh":"相片","pos":"名詞"},{"id":399,"word":"PIANO","zh":"鋼琴","pos":"名詞"},{"id":400,"word":"PICTURE","zh":"圖畫 照片","pos":"名詞"},{"id":401,"word":"PIE","zh":"派 ⻝品 ( )","pos":"名詞"},{"id":402,"word":"PIG","zh":"豬","pos":"名詞"},{"id":403,"word":"PINK","zh":"粉紅色的","pos":"形容詞"},{"id":404,"word":"PIZZA","zh":"披薩","pos":"名詞"},{"id":405,"word":"PLACE","zh":"放置 地方","pos":"動詞 名詞 /"},{"id":406,"word":"PLAN","zh":"計畫","pos":"動詞"},{"id":407,"word":"PLANT","zh":"栽種; 植物","pos":"動詞 名詞 /"},{"id":408,"word":"PLAY","zh":"玩 戲劇","pos":"動詞 名詞 /"},{"id":409,"word":"PLAYER","zh":"選手","pos":"名詞"},{"id":410,"word":"PLEASE","zh":"請 取悅","pos":"動詞"},{"id":411,"word":"POINT","zh":"指出; 要點","pos":"動詞 / 名詞"},{"id":412,"word":"POLICE","zh":"警察","pos":"名詞"},{"id":413,"word":"POOL","zh":"水池","pos":"名詞"},{"id":414,"word":"PORK","zh":"豬肉","pos":"名詞"},{"id":415,"word":"POSTOFFICE","zh":"郵局","pos":"名詞","orig":"post office"},{"id":416,"word":"POWER","zh":"權力 動力","pos":"名詞"},{"id":417,"word":"POT","zh":"罐; 鍋","pos":"名詞"},{"id":418,"word":"PRETTY","zh":"漂亮的 十分地","pos":"形容詞 / 副詞"},{"id":419,"word":"PULL","zh":"拉","pos":"動詞"},{"id":420,"word":"PUMPKIN","zh":"南瓜","pos":"名詞"},{"id":421,"word":"PURPLE","zh":"紫色的","pos":"形容詞"},{"id":422,"word":"PUSH","zh":"推開","pos":"動詞"},{"id":423,"word":"PUT","zh":"放置","pos":"動詞"},{"id":424,"word":"QUEEN","zh":"皇后","pos":"名詞"},{"id":425,"word":"QUIZ","zh":"小考","pos":"名詞"},{"id":426,"word":"RAIN","zh":"下雨 雨","pos":"動詞 名詞 /"},{"id":427,"word":"RAINY","zh":"下雨的","pos":"形容詞"},{"id":428,"word":"RAT","zh":"老鼠","pos":"名詞"},{"id":429,"word":"READ","zh":"閱讀","pos":"動詞"},{"id":430,"word":"READY","zh":"準備好的","pos":"形容詞"},{"id":431,"word":"REALLY","zh":"確實地","pos":"副詞"},{"id":432,"word":"RED","zh":"紅色的","pos":"形容詞"},{"id":433,"word":"RICE","zh":"稻米 飯","pos":"名詞"},{"id":434,"word":"RIDE","zh":"騎; 搭乘","pos":"動詞 名詞 /"},{"id":435,"word":"RIGHT","zh":"對的 右邊 權利;","pos":"形容詞 名詞 /"},{"id":436,"word":"RING","zh":"(鐘 鈴)響 戒指;","pos":"動詞 / 名詞"},{"id":437,"word":"ROAD","zh":"道路","pos":"名詞"},{"id":438,"word":"ROBOT","zh":"機器人","pos":"名詞"},{"id":439,"word":"ROUND","zh":"圓形的","pos":"形容詞"},{"id":440,"word":"ROOM","zh":"房間","pos":"名詞"},{"id":441,"word":"ROSE","zh":"玫瑰","pos":"名詞"},{"id":442,"word":"RULER","zh":"尺","pos":"名詞"},{"id":443,"word":"RUN","zh":"跑","pos":"動詞"},{"id":444,"word":"SAD","zh":"難過的","pos":"形容詞"},{"id":445,"word":"SALAD","zh":"沙拉","pos":"名詞"},{"id":446,"word":"SANDWICH","zh":"三明治","pos":"名詞"},{"id":447,"word":"SATURDAY","zh":"星期六","pos":"名詞"},{"id":448,"word":"SAY","zh":"說","pos":"動詞"},{"id":449,"word":"SCHOOL","zh":"學校","pos":"名詞"},{"id":450,"word":"SEE","zh":"看見","pos":"動詞"},{"id":451,"word":"SEPTEMBER","zh":"九月","pos":"名詞"},{"id":452,"word":"SEVEN","zh":"七","pos":"名詞"},{"id":453,"word":"SEVENTEEN","zh":"十七","pos":"名詞"},{"id":454,"word":"SEVENTY","zh":"七十","pos":"名詞"},{"id":455,"word":"SHE","zh":"她","pos":"代名詞"},{"id":456,"word":"SHEEP","zh":"綿羊","pos":"名詞"},{"id":457,"word":"SHINE","zh":"照耀","pos":"動詞"},{"id":458,"word":"SHIP","zh":"船","pos":"名詞"},{"id":459,"word":"SHIRT","zh":"襯衫","pos":"名詞"},{"id":460,"word":"SHOE","zh":"鞋子","pos":"名詞"},{"id":461,"word":"SHOP","zh":"購物 商店","pos":"動詞 / 名詞"},{"id":462,"word":"SHORT","zh":"矮的; 短的","pos":"形容詞"},{"id":463,"word":"SHORTS","zh":"短褲","pos":"名詞"},{"id":464,"word":"SHOW","zh":"顯示; 展覽","pos":"動詞 / 名詞"},{"id":465,"word":"SHOWER","zh":"淋浴","pos":"名詞"},{"id":466,"word":"SICK","zh":"生病的","pos":"形容詞"},{"id":467,"word":"SING","zh":"唱歌","pos":"動詞"},{"id":468,"word":"SINGER","zh":"歌手","pos":"名詞"},{"id":469,"word":"SISTER","zh":"姐妹","pos":"名詞"},{"id":470,"word":"SIT","zh":"坐","pos":"動詞"},{"id":471,"word":"SIX","zh":"六","pos":"名詞"},{"id":472,"word":"SIXTEEN","zh":"十六","pos":"名詞"},{"id":473,"word":"SIXTY","zh":"六十","pos":"名詞"},{"id":474,"word":"SIZE","zh":"尺寸","pos":"名詞"},{"id":475,"word":"SKIRT","zh":"裙子","pos":"名詞"},{"id":476,"word":"SKY","zh":"天空","pos":"名詞"},{"id":477,"word":"SLEEP","zh":"睡眠","pos":"動詞"},{"id":478,"word":"SLOW","zh":"緩慢的","pos":"形容詞"},{"id":479,"word":"SMALL","zh":"小的","pos":"形容詞"},{"id":480,"word":"SNAKE","zh":"蛇","pos":"名詞"},{"id":481,"word":"SNOW","zh":"雪","pos":"名詞"},{"id":482,"word":"SNOWY","zh":"下雪的","pos":"形容詞"},{"id":483,"word":"SOCKS","zh":"一雙襪子","pos":"名詞"},{"id":484,"word":"SOME","zh":"一些的","pos":"形容詞"},{"id":485,"word":"SON","zh":"兒子","pos":"名詞"},{"id":486,"word":"SONG","zh":"歌曲","pos":"名詞"},{"id":487,"word":"SORRY","zh":"抱歉; 遺憾的","pos":"形容詞"},{"id":488,"word":"SOUP","zh":"湯","pos":"名詞"},{"id":489,"word":"SPIDER","zh":"蜘蛛","pos":"名詞"},{"id":490,"word":"SPRING","zh":"春天; 泉水","pos":"名詞"},{"id":491,"word":"STAND","zh":"站","pos":"動詞"},{"id":492,"word":"STAR","zh":"星星 明星","pos":"名詞"},{"id":493,"word":"START","zh":"開始","pos":"動詞"},{"id":494,"word":"STOP","zh":"停止 車站","pos":"動詞 / 名詞"},{"id":495,"word":"STORE","zh":"商店","pos":"名詞"},{"id":496,"word":"STORY","zh":"故事; 樓層","pos":"名詞"},{"id":497,"word":"STUDENT","zh":"學生","pos":"名詞"},{"id":498,"word":"STUDY","zh":"讀書","pos":"動詞"},{"id":499,"word":"SUMMER","zh":"夏天","pos":"名詞"},{"id":500,"word":"SUN","zh":"太陽","pos":"名詞"},{"id":501,"word":"SUNDAY","zh":"星期日","pos":"名詞"},{"id":502,"word":"SUNNY","zh":"晴朗的","pos":"形容詞"},{"id":503,"word":"SUPERMARKET","zh":"超級市場","pos":"名詞"},{"id":504,"word":"SURE","zh":"確定","pos":"形容詞"},{"id":505,"word":"SWIM","zh":"游泳","pos":"動詞"},{"id":506,"word":"SURPRISED","zh":"驚訝的","pos":"形容詞"},{"id":507,"word":"SWEET","zh":"甜的","pos":"形容詞"},{"id":508,"word":"TABLE","zh":"桌子","pos":"名詞"},{"id":509,"word":"TAKE","zh":"拿","pos":"動詞"},{"id":510,"word":"TALK","zh":"講話","pos":"動詞"},{"id":511,"word":"TALL","zh":"高的","pos":"形容詞"},{"id":512,"word":"TAXI","zh":"計程車（cab）","pos":"名詞","orig":"taxi (cab)"},{"id":513,"word":"TEA","zh":"茶","pos":"名詞"},{"id":514,"word":"TEACH","zh":"教","pos":"動詞"},{"id":515,"word":"TEACHER","zh":"教師","pos":"名詞"},{"id":516,"word":"TEN","zh":"十","pos":"名詞"},{"id":517,"word":"TEST","zh":"測驗 考試","pos":"名詞"},{"id":518,"word":"THANK","zh":"感謝","pos":"動詞"},{"id":519,"word":"THAT","zh":"那個","pos":"代名詞"},{"id":520,"word":"THE","zh":"這","pos":"冠詞"},{"id":521,"word":"THEN","zh":"然後","pos":"副詞"},{"id":522,"word":"THERE","zh":"在那裡","pos":"副詞"},{"id":523,"word":"THESE","zh":"這些(this的複數)","pos":"代名詞"},{"id":524,"word":"THEY","zh":"他們","pos":"代名詞"},{"id":525,"word":"THIN","zh":"瘦的","pos":"形容詞"},{"id":526,"word":"THING","zh":"事物","pos":"名詞"},{"id":527,"word":"THINK","zh":"想","pos":"動詞"},{"id":528,"word":"THIRD","zh":"第三","pos":"形容詞"},{"id":529,"word":"THIRTEEN","zh":"十三","pos":"名詞"},{"id":530,"word":"THIRTY","zh":"三十","pos":"名詞"},{"id":531,"word":"THIS","zh":"這個","pos":"代名詞"},{"id":532,"word":"THOSE","zh":"那些","pos":"代名詞"},{"id":533,"word":"THOUSAND","zh":"千","pos":"名詞"},{"id":534,"word":"THREE","zh":"三","pos":"名詞"},{"id":535,"word":"THURSDAY","zh":"星期四","pos":"名詞"},{"id":536,"word":"TIRED","zh":"疲倦的","pos":"形容詞"},{"id":537,"word":"TIGER","zh":"老⻁","pos":"名詞"},{"id":538,"word":"TIME","zh":"時間 次數","pos":"名詞"},{"id":539,"word":"TO","zh":"到; 向","pos":"介係詞"},{"id":540,"word":"TODAY","zh":"今天","pos":"名詞"},{"id":541,"word":"TOO","zh":"也是 過於","pos":"副詞"},{"id":542,"word":"TOOL","zh":"工具","pos":"名詞"},{"id":543,"word":"TOY","zh":"玩具","pos":"名詞"},{"id":544,"word":"TRAIN","zh":"火車","pos":"名詞"},{"id":545,"word":"TREE","zh":"樹木","pos":"名詞"},{"id":546,"word":"TRUE","zh":"真實的 正確的","pos":"形容詞"},{"id":547,"word":"TRY","zh":"嘗試","pos":"動詞"},{"id":548,"word":"TSHIRT","zh":"短袖圓領運動衫","pos":"名詞","orig":"T-shirt"},{"id":549,"word":"TUESDAY","zh":"星期二","pos":"名詞"},{"id":550,"word":"TURTLE","zh":"烏⻱","pos":"名詞"},{"id":551,"word":"TWELVE","zh":"十二","pos":"名詞"},{"id":552,"word":"TWENTY","zh":"二十","pos":"名詞"},{"id":553,"word":"TWO","zh":"二","pos":"名詞"},{"id":554,"word":"UMBRELLA","zh":"雨傘","pos":"名詞"},{"id":555,"word":"UGLY","zh":"醜的","pos":"形容詞"},{"id":556,"word":"UNDER","zh":"在 ... 下面","pos":"介係詞"},{"id":557,"word":"UNHAPPY","zh":"不快樂的","pos":"形容詞"},{"id":558,"word":"UP","zh":"向 上 ...","pos":"介係詞"},{"id":559,"word":"USE","zh":"使用 用途","pos":"動詞 / 名詞"},{"id":560,"word":"VERY","zh":"很; 非常","pos":"副詞"},{"id":561,"word":"WAIT","zh":"等候","pos":"動詞"},{"id":562,"word":"WALK","zh":"走路","pos":"動詞"},{"id":563,"word":"WANT","zh":"想要","pos":"動詞"},{"id":564,"word":"WARM","zh":"溫暖的","pos":"形容詞"},{"id":565,"word":"WASH","zh":"洗","pos":"動詞"},{"id":566,"word":"WATCH","zh":"觀看; 手錶","pos":"動詞 / 名詞"},{"id":567,"word":"WATER","zh":"水","pos":"名詞"},{"id":568,"word":"WE","zh":"我們","pos":"代名詞"},{"id":569,"word":"WEAR","zh":"穿","pos":"動詞"},{"id":570,"word":"WEATHER","zh":"天氣","pos":"名詞"},{"id":571,"word":"WEDNESDAY","zh":"星期三","pos":"名詞"},{"id":572,"word":"WEEK","zh":"星期","pos":"名詞"},{"id":573,"word":"WELL","zh":"很好地 水井","pos":"副詞 / 名詞"},{"id":574,"word":"WHAT","zh":"什麼","pos":"代名詞"},{"id":575,"word":"WHEN","zh":"何時","pos":"副詞"},{"id":576,"word":"WHERE","zh":"在那兒","pos":"副詞"},{"id":577,"word":"WHITE","zh":"白色的","pos":"形容詞"},{"id":578,"word":"WHO","zh":"誰","pos":"代名詞"},{"id":579,"word":"WHOSE","zh":"誰的","pos":"代名詞"},{"id":580,"word":"WHY","zh":"為什麼","pos":"副詞"},{"id":581,"word":"WIND","zh":"風","pos":"名詞"},{"id":582,"word":"WINDOW","zh":"窗戶","pos":"名詞"},{"id":583,"word":"WINDY","zh":"多風的","pos":"形容詞"},{"id":584,"word":"WINTER","zh":"冬天","pos":"名詞"},{"id":585,"word":"WOMAN","zh":"女人","pos":"名詞"},{"id":586,"word":"WORD","zh":"字","pos":"名詞"},{"id":587,"word":"WORK","zh":"工作; 作品","pos":"動詞 名詞 /"},{"id":588,"word":"WORKBOOK","zh":"習作","pos":"名詞"},{"id":589,"word":"WRITE","zh":"寫","pos":"動詞"},{"id":590,"word":"WRITER","zh":"作家","pos":"名詞"},{"id":591,"word":"WRONG","zh":"錯誤的","pos":"形容詞"},{"id":592,"word":"YEAR","zh":"年","pos":"名詞"},{"id":593,"word":"YELLOW","zh":"黃色的","pos":"形容詞"},{"id":594,"word":"YES","zh":"是","pos":"副詞"},{"id":595,"word":"YOU","zh":"你 你們","pos":"代名詞"},{"id":596,"word":"YOUNG","zh":"年輕的","pos":"形容詞"},{"id":597,"word":"YUMMY","zh":"好吃的","pos":"形容詞"},{"id":598,"word":"ZEBRA","zh":"斑馬","pos":"名詞"},{"id":599,"word":"ZERO","zh":"零","pos":"名詞"},{"id":600,"word":"ZOO","zh":"動物園","pos":"名詞"}];
+
+    const LEVEL_COUNT = 20;
+    const LEVEL_SIZE = 30;
+    const ROUND_SIZE = 15;
+
+    const state = {
+      phase: 'idle', // 'idle' | 'playing' | 'finished'
+      profiles: [],
+      activeProfileId: null,
+      // 本局關卡、題目順序與進度
+      currentLevel: 1,
+      deck: [], // 直接存放單字物件陣列（15 題）
+      currentIndex: 0,
+      showHint: true,
+      usedHintInRound: true,
+      roundWrongAttempts: 0,
+      roundSkipped: 0,
+      sessionResults: [], // [{ word, orig, hint, pos, solved }]
+      finishReason: 'completed', // 'completed' | 'timeout'
+      lastRoundMeta: null, // 結算畫面星等與解鎖資訊
+      // 當前題目方塊狀態 (以唯一 tileId 追蹤，避免重複字母錯亂)
+      currentWordObj: null,
+      tileMap: {}, // { [tileId]: { id, char } }
+      answerSlots: [], // 長度等於單字長度，元素為 tileId 或 null
+      poolIds: [], // 尚未放入答案區的 tileId 陣列
+      roundLocked: false,
+      // 計分與統計
+      score: 0,
+      streak: 0,
+      bestSessionStreak: 0,
+      attempts: 0,
+      correctCount: 0,
+      // 計時器
+      timerMode: 'off', // 'off' | 'per_word' | 'session'
+      timerSecondsSetting: 30,
+      wrongPenalty: 0,
+      remainingSeconds: 0,
+      timerIntervalId: null,
+      // 語音與音效
+      speechRate: 1,
+      muted: false,
+      speechSupported: 'speechSynthesis' in window && typeof SpeechSynthesisUtterance !== 'undefined',
+      audioCtx: null,
+      // 同步狀態文字
+      syncStatusText: '💾 本機已儲存'
+    };
+
+    /* =========================================================================
+       2. 預設題庫與洗牌 / 計分邏輯 (Shuffle, Word Bank & Scoring Logic)
+       ========================================================================= */
+    function fisherYatesShuffle(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    /**
+     * 洗牌字母方塊 ID，若長度 > 1 且存在不同字母，確保結果不會直接等於原字
+     */
+    function shuffleTileIdsAvoidingOriginal(tileIds, originalWord) {
+      const distinctCount = new Set(originalWord.split('')).size;
+      if (tileIds.length <= 1 || distinctCount <= 1) {
+        return [...tileIds];
+      }
+      let shuffled = [...tileIds];
+      let guard = 0;
+      do {
+        shuffled = fisherYatesShuffle(shuffled);
+        guard++;
+        const formed = shuffled.map(id => state.tileMap[id].char).join('');
+        if (formed !== originalWord) {
+          return shuffled;
+        }
+      } while (guard < 25);
+
+      // 保底交換前兩個不同字元
+      const firstChar = state.tileMap[shuffled[0]].char;
+      const diffIdx = shuffled.findIndex(id => state.tileMap[id].char !== firstChar);
+      if (diffIdx > 0) {
+        [shuffled[0], shuffled[diffIdx]] = [shuffled[diffIdx], shuffled[0]];
+      }
+      return shuffled;
+    }
+
+    function getActiveProfile() {
+      return state.profiles.find(p => p.id === state.activeProfileId) || state.profiles[0];
+    }
+
+    function getActiveWordBank() {
+      return DEFAULT_WORD_BANK;
+    }
+
+    function getLevelWords(levelNum) {
+      const idx = Math.max(0, Math.min(LEVEL_COUNT - 1, levelNum - 1));
+      const start = idx * LEVEL_SIZE;
+      return DEFAULT_WORD_BANK.slice(start, start + LEVEL_SIZE);
+    }
+
+    function getEmptyLevelRecord() {
+      return {
+        bestScore: 0,
+        bestAccuracy: 0,
+        solvedIds: [],
+        starMastered: false,
+        starPerfectAcc: false,
+        starChallenge: false,
+        plays: 0
+      };
+    }
+
+    function ensureProfileLevels(profile) {
+      if (!profile) return {};
+      if (!profile.levels || typeof profile.levels !== 'object') {
+        profile.levels = {};
+      }
+      for (let i = 1; i <= LEVEL_COUNT; i++) {
+        const key = String(i);
+        const cur = profile.levels[key];
+        if (!cur || typeof cur !== 'object') {
+          profile.levels[key] = getEmptyLevelRecord();
+        } else {
+          cur.bestScore = Number(cur.bestScore) || 0;
+          cur.bestAccuracy = Number(cur.bestAccuracy) || 0;
+          cur.solvedIds = Array.isArray(cur.solvedIds) ? Array.from(new Set(cur.solvedIds.map(Number).filter(n => n >= 1 && n <= DEFAULT_WORD_BANK.length))) : [];
+          cur.starMastered = Boolean(cur.starMastered) || cur.solvedIds.length >= getLevelWords(i).length;
+          cur.starPerfectAcc = Boolean(cur.starPerfectAcc);
+          cur.starChallenge = Boolean(cur.starChallenge);
+          cur.plays = Number(cur.plays) || 0;
+        }
+      }
+      return profile.levels;
+    }
+
+    function getLevelRecord(profile, levelNum) {
+      const levels = ensureProfileLevels(profile);
+      return levels[String(levelNum)] || getEmptyLevelRecord();
+    }
+
+    function isLevelCleared(rec) {
+      return Boolean(rec && rec.starMastered && rec.starPerfectAcc);
+    }
+
+    function countLevelStars(rec) {
+      if (!rec) return 0;
+      return (rec.starMastered ? 1 : 0) + (rec.starPerfectAcc ? 1 : 0) + (rec.starChallenge ? 1 : 0);
+    }
+
+    function getTotalClearedLevels(profile) {
+      let count = 0;
+      for (let i = 1; i <= LEVEL_COUNT; i++) {
+        if (isLevelCleared(getLevelRecord(profile, i))) count++;
+      }
+      return count;
+    }
+
+    function getTotalStars(profile) {
+      let total = 0;
+      for (let i = 1; i <= LEVEL_COUNT; i++) {
+        total += countLevelStars(getLevelRecord(profile, i));
+      }
+      return total;
+    }
+
+    function isAllLevelsCleared(profile) {
+      return getTotalClearedLevels(profile) >= LEVEL_COUNT;
+    }
+
+    function isLevelUnlocked(profile, levelNum) {
+      if (levelNum <= 1) return true;
+      if (isAllLevelsCleared(profile)) return true;
+      return isLevelCleared(getLevelRecord(profile, levelNum - 1));
+    }
+
+    function getWordHintText(wordObj) {
+      if (!wordObj) return '';
+      return wordObj.zh || wordObj.hint || '';
+    }
+
+    function getWordDisplayString(wordObj) {
+      if (!wordObj) return '';
+      if (wordObj.orig) {
+        return `${wordObj.word} (${wordObj.orig})`;
+      }
+      return wordObj.word;
+    }
+
+    function getWordSpeechText(wordObj) {
+      if (!wordObj) return '';
+      if (wordObj.orig) {
+        return wordObj.orig.replace(/\s*\([^)]*\)\s*/g, '').trim() || wordObj.word.toLowerCase();
+      }
+      return wordObj.word.toLowerCase();
+    }
+
+    /**
+     * 關閉詞族去重：從該關 30 字中優先抽取「尚未答對過」的單字，不足再從已答對單字隨機補滿 15 題
+     */
+    function buildDeck() {
+      const profile = getActiveProfile();
+      const rec = getLevelRecord(profile, state.currentLevel);
+      const solvedSet = new Set(rec.solvedIds || []);
+      const levelWords = getLevelWords(state.currentLevel);
+
+      const unsolved = levelWords.filter(item => !solvedSet.has(item.id));
+      const solved = levelWords.filter(item => solvedSet.has(item.id));
+
+      const picked = [
+        ...fisherYatesShuffle(unsolved).slice(0, ROUND_SIZE)
+      ];
+      if (picked.length < ROUND_SIZE) {
+        const needed = ROUND_SIZE - picked.length;
+        picked.push(...fisherYatesShuffle(solved).slice(0, needed));
+      }
+      state.deck = fisherYatesShuffle(picked);
+      state.currentIndex = 0;
+    }
+
+    function loadWordAtCurrentIndex() {
+      if (state.deck.length === 0) buildDeck();
+      if (state.currentIndex >= state.deck.length) {
+        finishSession('completed');
+        return;
+      }
+      const wordObj = state.deck[state.currentIndex];
+      state.currentWordObj = wordObj;
+      state.roundLocked = false;
+
+      // 建立唯一 ID 的字母方塊，完美處理重複字母如 APPLE 的兩個 P
+      state.tileMap = {};
+      const allIds = [];
+      for (let i = 0; i < wordObj.word.length; i++) {
+        const ch = wordObj.word[i];
+        const id = `t_${i}_${ch}`;
+        state.tileMap[id] = { id, char: ch };
+        allIds.push(id);
+      }
+
+      state.answerSlots = new Array(wordObj.word.length).fill(null);
+      state.poolIds = shuffleTileIdsAvoidingOriginal(allIds, wordObj.word);
+
+      // 動態調整較長單字的方塊大小，避免在手機或 iPad 直向換行爆版
+      const len = wordObj.word.length;
+      if (len >= 9) {
+        document.documentElement.style.setProperty('--tile-size', 'clamp(32px, 8.2vw, 50px)');
+        document.documentElement.style.setProperty('--tile-height', 'clamp(40px, 9.6vw, 58px)');
+        document.documentElement.style.setProperty('--tile-font', 'clamp(1rem, 3.1vw, 1.45rem)');
+      } else {
+        document.documentElement.style.setProperty('--tile-size', 'clamp(38px, 9.6vw, 58px)');
+        document.documentElement.style.setProperty('--tile-height', 'clamp(46px, 11vw, 66px)');
+        document.documentElement.style.setProperty('--tile-font', 'clamp(1.15rem, 3.6vw, 1.65rem)');
+      }
+
+      if (state.timerMode === 'per_word') {
+        startCountdown(state.timerSecondsSetting);
+      }
+
+      clearFeedback();
+      renderGame();
+
+      // 結算後自動同步至 Supabase 雲端
+      if (profile) {
+        syncProfileWithCloud(profile, { silent: true });
+      }
+    }
+
+    function calculateEarnedPoints(wordLen) {
+      const base = 100 + Math.max(0, wordLen - 4) * 10;
+      const streakBonus = state.streak * 20;
+      const timeBonus = state.timerMode !== 'off' ? Math.max(0, state.remainingSeconds) * 2 : 0;
+      return { base, streakBonus, timeBonus, total: base + streakBonus + timeBonus };
+    }
+
+    function checkCurrentAnswer() {
+      if (state.roundLocked || !state.currentWordObj) return;
+      if (state.answerSlots.some(slot => slot === null)) {
+        showFeedback('info', '請先將所有字母放入答案區再檢查！');
+        return;
+      }
+
+      const attemptWord = state.answerSlots.map(id => state.tileMap[id].char).join('');
+      const targetWord = state.currentWordObj.word;
+      state.attempts++;
+
+      if (attemptWord === targetWord) {
+        state.roundLocked = true;
+        state.correctCount++;
+        const pts = calculateEarnedPoints(targetWord.length);
+        state.streak++;
+        if (state.streak > state.bestSessionStreak) {
+          state.bestSessionStreak = state.streak;
+        }
+        state.score += pts.total;
+
+        if (state.timerMode === 'per_word') {
+          stopTimer();
+        }
+
+        // 更新設定檔紀錄與本關已答對單字
+        const profile = getActiveProfile();
+        if (profile) {
+          profile.bestScore = Math.max(profile.bestScore || 0, state.score);
+          profile.bestStreak = Math.max(profile.bestStreak || 0, state.bestSessionStreak);
+          profile.clearedCount = (profile.clearedCount || 0) + 1;
+          if (!Array.isArray(profile.clearedWords)) profile.clearedWords = [];
+          if (!profile.clearedWords.includes(targetWord)) {
+            profile.clearedWords.push(targetWord);
+          }
+          const rec = getLevelRecord(profile, state.currentLevel);
+          if (state.currentWordObj.id && !rec.solvedIds.includes(state.currentWordObj.id)) {
+            rec.solvedIds.push(state.currentWordObj.id);
+          }
+          if (rec.solvedIds.length >= getLevelWords(state.currentLevel).length) {
+            rec.starMastered = true;
+          }
+          profile.updatedAt = new Date().toISOString();
+          saveStorage();
+        }
+
+        playSfx(state.streak >= 2 ? 'streak' : 'correct');
+        state.sessionResults.push({
+          word: targetWord,
+          orig: state.currentWordObj.orig || '',
+          hint: getWordHintText(state.currentWordObj),
+          pos: state.currentWordObj.pos || '',
+          solved: true
+        });
+        const bonusParts = [`基礎 +${pts.base}`];
+        if (pts.streakBonus > 0) bonusParts.push(`連對 +${pts.streakBonus}`);
+        if (pts.timeBonus > 0) bonusParts.push(`時間 +${pts.timeBonus}`);
+        showFeedback('success', `🎉 答對了！${getWordDisplayString(state.currentWordObj)}（${bonusParts.join('、')}，共 +${pts.total} 分）`);
+
+        const card = document.getElementById('game-card');
+        card.classList.remove('celebrate');
+        void card.offsetWidth;
+        card.classList.add('celebrate');
+
+        renderTopBar();
+        renderStats();
+
+        setTimeout(() => {
+          if (state.phase === 'playing' && state.roundLocked) {
+            nextWord();
+          }
+        }, 1200);
+      } else {
+        state.streak = 0;
+        state.roundWrongAttempts++;
+        if (state.wrongPenalty > 0) {
+          state.score = Math.max(0, state.score - state.wrongPenalty);
+        }
+        playSfx('wrong');
+        const penaltyMsg = state.wrongPenalty > 0 ? `（扣 ${state.wrongPenalty} 分）` : '';
+        showFeedback('error', `再試一次！可拖曳交換字母順序，或點擊字母退回${penaltyMsg}`);
+        const answerZone = document.getElementById('answer-zone');
+        answerZone.classList.remove('shake');
+        void answerZone.offsetWidth;
+        answerZone.classList.add('shake');
+        renderStats();
+      }
+    }
+
+    function nextWord() {
+      state.currentIndex++;
+      if (state.currentIndex >= state.deck.length) {
+        finishSession('completed');
+        return;
+      }
+      loadWordAtCurrentIndex();
+    }
+
+    /* =========================================================================
+       3. 語音與音效 (SpeechSynthesis & Web Audio API)
+       ========================================================================= */
+    function ensureAudioContext() {
+      if (!state.audioCtx) {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (Ctx) {
+          state.audioCtx = new Ctx();
+        }
+      }
+      if (state.audioCtx && state.audioCtx.state === 'suspended') {
+        state.audioCtx.resume().catch(() => {});
+      }
+      return state.audioCtx;
+    }
+
+    function playTone(freq, duration, type = 'sine', gainVal = 0.14, delay = 0) {
+      if (state.muted) return;
+      const ctx = ensureAudioContext();
+      if (!ctx) return;
+      const now = ctx.currentTime + delay;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, now);
+      gain.gain.setValueAtTime(gainVal, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + duration);
+    }
+
+    function playSfx(kind) {
+      if (state.muted) return;
+      if (kind === 'click') {
+        playTone(520, 0.06, 'triangle', 0.1);
+      } else if (kind === 'correct') {
+        playTone(523.25, 0.12, 'sine', 0.15, 0);
+        playTone(659.25, 0.18, 'sine', 0.15, 0.09);
+      } else if (kind === 'streak') {
+        playTone(523.25, 0.1, 'triangle', 0.15, 0);
+        playTone(659.25, 0.1, 'triangle', 0.15, 0.08);
+        playTone(783.99, 0.22, 'triangle', 0.16, 0.16);
+      } else if (kind === 'wrong') {
+        playTone(220, 0.14, 'sawtooth', 0.08, 0);
+        playTone(180, 0.18, 'sawtooth', 0.08, 0.11);
+      }
+    }
+
+    function speakCurrentWord() {
+      const msgEl = document.getElementById('speech-fallback-msg');
+      if (!state.speechSupported || !state.currentWordObj) {
+        msgEl.style.display = 'block';
+        return;
+      }
+      try {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(getWordSpeechText(state.currentWordObj));
+        utter.lang = 'en-US';
+        utter.rate = state.speechRate;
+        utter.onerror = () => {
+          msgEl.style.display = 'block';
+        };
+        window.speechSynthesis.speak(utter);
+      } catch (err) {
+        msgEl.style.display = 'block';
+      }
+    }
+
+    /* =========================================================================
+       4. 儲存與多裝置同步 (LocalStorage & Multi-Device Sync)
+       ========================================================================= */
+    function createDefaultProfile(name = '訪客', pin = '0000') {
+      const prof = {
+        id: 'prof_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+        name,
+        pin,
+        bestScore: 0,
+        bestStreak: 0,
+        clearedCount: 0,
+        clearedWords: [],
+        levels: {},
+        customBank: null,
+        updatedAt: new Date().toISOString()
+      };
+      ensureProfileLevels(prof);
+      return prof;
+    }
+
+    function loadStorage() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed.profiles) && parsed.profiles.length > 0) {
+            parsed.profiles.forEach(p => ensureProfileLevels(p));
+            state.profiles = parsed.profiles;
+            state.activeProfileId = parsed.activeProfileId || parsed.profiles[0].id;
+            return;
+          }
+        }
+      } catch (e) {
+        // 忽略損毀的儲存資料並重建預設設定檔
+      }
+      const def = createDefaultProfile('小朋友', '0000');
+      state.profiles = [def];
+      state.activeProfileId = def.id;
+      saveStorage();
+    }
+
+    function saveStorage() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          profiles: state.profiles,
+          activeProfileId: state.activeProfileId
+        }));
+      } catch (e) {
+        // 若儲存空間不足則安全忽略
+      }
+    }
+
+    function encodeSyncCode(profile) {
+      ensureProfileLevels(profile);
+      const payload = {
+        v: 2,
+        name: profile.name,
+        pin: profile.pin,
+        bestScore: profile.bestScore || 0,
+        bestStreak: profile.bestStreak || 0,
+        clearedCount: profile.clearedCount || 0,
+        clearedWords: Array.isArray(profile.clearedWords) ? profile.clearedWords : [],
+        levels: profile.levels,
+        updatedAt: new Date().toISOString()
+      };
+      const jsonStr = JSON.stringify(payload);
+      const bytes = new TextEncoder().encode(jsonStr);
+      let binStr = '';
+      for (let i = 0; i < bytes.length; i++) {
+        binStr += String.fromCharCode(bytes[i]);
+      }
+      return 'SW1:' + btoa(binStr);
+    }
+
+    function decodeSyncPayload(inputText) {
+      const trimmed = inputText.trim();
+      if (!trimmed) throw new Error('請貼上同步碼或選擇 JSON 檔案');
+
+      let payload;
+      if (trimmed.startsWith('SW1:')) {
+        const b64 = trimmed.slice(4);
+        const binStr = atob(b64);
+        const bytes = new Uint8Array(binStr.length);
+        for (let i = 0; i < binStr.length; i++) {
+          bytes[i] = binStr.charCodeAt(i);
+        }
+        const jsonStr = new TextDecoder().decode(bytes);
+        payload = JSON.parse(jsonStr);
+      } else {
+        payload = JSON.parse(trimmed);
+      }
+
+      if (!payload || typeof payload !== 'object' || !payload.name || !/^\d{4}$/.test(String(payload.pin))) {
+        throw new Error('同步碼格式不正確或缺少有效名稱 / 4 位數 PIN 碼');
+      }
+      return payload;
+    }
+
+    /**
+     * 合併 20 關紀錄：數值取 Math.max、已答對單字取聯集、星等取 OR
+     */
+    function mergeLevels(localLevels, remoteLevels) {
+      const merged = {};
+      for (let i = 1; i <= LEVEL_COUNT; i++) {
+        const key = String(i);
+        const loc = (localLevels && localLevels[key]) ? localLevels[key] : getEmptyLevelRecord();
+        const rem = (remoteLevels && remoteLevels[key]) ? remoteLevels[key] : getEmptyLevelRecord();
+        const locIds = Array.isArray(loc.solvedIds) ? loc.solvedIds.map(Number) : [];
+        const remIds = Array.isArray(rem.solvedIds) ? rem.solvedIds.map(Number) : [];
+        const solvedIds = Array.from(new Set([...locIds, ...remIds])).filter(n => n >= 1 && n <= DEFAULT_WORD_BANK.length);
+        merged[key] = {
+          bestScore: Math.max(Number(loc.bestScore) || 0, Number(rem.bestScore) || 0),
+          bestAccuracy: Math.max(Number(loc.bestAccuracy) || 0, Number(rem.bestAccuracy) || 0),
+          solvedIds,
+          starMastered: Boolean(loc.starMastered || rem.starMastered || solvedIds.length >= getLevelWords(i).length),
+          starPerfectAcc: Boolean(loc.starPerfectAcc || rem.starPerfectAcc),
+          starChallenge: Boolean(loc.starChallenge || rem.starChallenge),
+          plays: Math.max(Number(loc.plays) || 0, Number(rem.plays) || 0)
+        };
+      }
+      return merged;
+    }
+
+    /**
+     * 合併同步資料：嚴格採用 Math.max 與聯集原則，避免舊裝置覆蓋新裝置進度
+     */
+    function mergeProfileFromRemote(remotePayload) {
+      const cleanName = String(remotePayload.name).trim();
+      const cleanPin = String(remotePayload.pin).trim();
+      const rBestScore = Number(remotePayload.bestScore) || 0;
+      const rBestStreak = Number(remotePayload.bestStreak) || 0;
+      const rClearedCount = Number(remotePayload.clearedCount) || 0;
+      const rClearedWords = Array.isArray(remotePayload.clearedWords)
+        ? remotePayload.clearedWords.map(w => String(w).toUpperCase())
+        : [];
+      const rLevels = (remotePayload.levels && typeof remotePayload.levels === 'object') ? remotePayload.levels : {};
+
+      let target = state.profiles.find(p => p.name === cleanName && p.pin === cleanPin);
+      let actionLabel = '';
+
+      if (target) {
+        ensureProfileLevels(target);
+        target.bestScore = Math.max(target.bestScore || 0, rBestScore);
+        target.bestStreak = Math.max(target.bestStreak || 0, rBestStreak);
+        target.clearedCount = Math.max(target.clearedCount || 0, rClearedCount);
+        const mergedWords = new Set([...(target.clearedWords || []), ...rClearedWords]);
+        target.clearedWords = Array.from(mergedWords);
+        target.levels = mergeLevels(target.levels, rLevels);
+        target.updatedAt = new Date().toISOString();
+        state.activeProfileId = target.id;
+        actionLabel = `已合併「${cleanName}」紀錄（最高分：${target.bestScore}｜總星星：${getTotalStars(target)}）`;
+      } else {
+        target = createDefaultProfile(cleanName, cleanPin);
+        target.bestScore = rBestScore;
+        target.bestStreak = rBestStreak;
+        target.clearedCount = rClearedCount;
+        target.clearedWords = rClearedWords;
+        target.levels = mergeLevels(target.levels, rLevels);
+        state.profiles.push(target);
+        state.activeProfileId = target.id;
+        actionLabel = `已匯入並建立「${cleanName}」設定檔（最高分：${target.bestScore}｜總星星：${getTotalStars(target)}）`;
+      }
+
+      state.syncStatusText = '🔄 已合併同步';
+      saveStorage();
+      return actionLabel;
+    }
+
+    /**
+     * 透過 Supabase RPC 原子合併同步單一玩家進度（名稱 + 4 位數 PIN）
+     */
+    async function syncProfileWithCloud(profile, options = {}) {
+      const { silent = false } = options;
+      if (!profile || !SUPABASE_URL || !SUPABASE_PUBLISHABLE_KEY) return { ok: false, reason: 'disabled' };
+      if (!/^\d{4}$/.test(String(profile.pin || ''))) return { ok: false, reason: 'invalid_pin' };
+
+      // 預設訪客「小朋友 / 0000」避免自動撞名；若使用者自行建立或手動按同步則一律同步
+      const isDefaultGuest = profile.name === '小朋友' && profile.pin === '0000';
+      if (isDefaultGuest && silent) {
+        state.syncStatusText = '💾 本機模式（登入可雲端同步）';
+        renderTopBar();
+        return { ok: false, reason: 'guest' };
+      }
+
+      ensureProfileLevels(profile);
+      state.syncStatusText = '☁️ 同步中...';
+      renderTopBar();
+
+      try {
+        const res = await fetch(`${SUPABASE_URL}/rest/v1/rpc/sw_sync_profile`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'apikey': SUPABASE_PUBLISHABLE_KEY
+          },
+          body: JSON.stringify({
+            p_name: profile.name,
+            p_pin: String(profile.pin),
+            p_best_score: profile.bestScore || 0,
+            p_best_streak: profile.bestStreak || 0,
+            p_cleared_count: profile.clearedCount || 0,
+            p_cleared_words: Array.isArray(profile.clearedWords) ? profile.clearedWords : [],
+            p_levels: profile.levels || {}
+          })
+        });
+
+        if (!res.ok) {
+          let errText = '';
+          try {
+            const errJson = await res.json();
+            errText = String(errJson.message || errJson.error || '');
+          } catch {}
+          if (errText.includes('PIN_MISMATCH')) {
+            state.syncStatusText = '⚠️ PIN 碼不符';
+            renderTopBar();
+            return { ok: false, reason: 'pin_mismatch', message: '此名稱已被使用，且 PIN 碼不正確' };
+          }
+          state.syncStatusText = '💾 離線暫存（待雲端同步）';
+          renderTopBar();
+          return { ok: false, reason: 'http_error', message: errText || `HTTP ${res.status}` };
+        }
+
+        const merged = await res.json();
+        profile.bestScore = Math.max(profile.bestScore || 0, Number(merged.bestScore) || 0);
+        profile.bestStreak = Math.max(profile.bestStreak || 0, Number(merged.bestStreak) || 0);
+        profile.clearedCount = Math.max(profile.clearedCount || 0, Number(merged.clearedCount) || 0);
+        const mergedWords = new Set([
+          ...(Array.isArray(profile.clearedWords) ? profile.clearedWords : []),
+          ...(Array.isArray(merged.clearedWords) ? merged.clearedWords : [])
+        ]);
+        profile.clearedWords = Array.from(mergedWords);
+        profile.levels = mergeLevels(profile.levels, merged.levels || {});
+        profile.updatedAt = merged.updatedAt || new Date().toISOString();
+        saveStorage();
+
+        state.syncStatusText = '☁️ 雲端已同步';
+        renderTopBar();
+        if (state.phase === 'idle') renderLevelGrid();
+        return { ok: true, profile };
+      } catch (err) {
+        state.syncStatusText = '💾 離線暫存（待連線同步）';
+        renderTopBar();
+        return { ok: false, reason: 'network_error', message: '目前無法連線至 Supabase，已先存於本機' };
+      }
+    }
+
+    function parseCsvLine(line) {
+      const cells = [];
+      let current = '';
+      let inQuotes = false;
+      for (let i = 0; i < line.length; i++) {
+        const ch = line[i];
+        if (ch === '"') {
+          if (inQuotes && line[i + 1] === '"') {
+            current += '"';
+            i++;
+          } else {
+            inQuotes = !inQuotes;
+          }
+        } else if (ch === ',' && !inQuotes) {
+          cells.push(current.trim());
+          current = '';
+        } else {
+          current += ch;
+        }
+      }
+      cells.push(current.trim());
+      return cells;
+    }
+
+    function parseAndValidateCustomBank(rawText) {
+      const trimmed = rawText.replace(/^\uFEFF/, '').trim();
+      if (!trimmed) {
+        throw new Error('內容不可為空白');
+      }
+
+      let rawItems = [];
+      if (trimmed.startsWith('[')) {
+        const parsed = JSON.parse(trimmed);
+        if (!Array.isArray(parsed)) throw new Error('JSON 必須為陣列格式');
+        rawItems = parsed.map(item => ({
+          word: String(item.word || '').trim(),
+          hint: String(item.hint || '').trim()
+        }));
+      } else {
+        const lines = trimmed.split(/\r?\n/);
+        const headerWords = new Set(['WORD', 'ENGLISH', 'VOCABULARY', '單字', '英文', '英文單字', '題目']);
+        lines.forEach((line, idx) => {
+          const cleanLine = line.trim();
+          if (!cleanLine) return;
+
+          let word = '';
+          let hint = '';
+          if (cleanLine.includes('\t')) {
+            // Excel 直接複製貼上的 Tab 分隔格式
+            const parts = cleanLine.split('\t');
+            word = (parts[0] || '').trim();
+            hint = parts.slice(1).join(' ').trim();
+          } else {
+            const cells = parseCsvLine(cleanLine);
+            if (cells.length < 2) {
+              throw new Error(`格式錯誤（缺少分隔符號，請使用逗號或從 Excel 複製兩欄）：「${cleanLine}」`);
+            }
+            word = cells[0];
+            hint = cells.slice(1).join(', ').trim();
+          }
+
+          // 自動略過第一行標題列（例如 word,hint 或 單字,中文提示）
+          if (idx === 0 && headerWords.has(word.toUpperCase())) {
+            return;
+          }
+          rawItems.push({ word, hint });
+        });
+      }
+
+      const validItems = [];
+      const seenWords = new Set();
+      let skipped = 0;
+
+      for (const item of rawItems) {
+        const upperWord = item.word.toUpperCase();
+        if (!/^[A-Z]{2,20}$/.test(upperWord) || !item.hint) {
+          skipped++;
+          continue;
+        }
+        if (seenWords.has(upperWord)) {
+          skipped++;
+          continue;
+        }
+        seenWords.add(upperWord);
+        validItems.push({ word: upperWord, hint: item.hint });
+      }
+
+      if (validItems.length === 0) {
+        throw new Error('沒有任何有效的單字（單字須為 2~20 個英文字母 A-Z，且提示不可為空）');
+      }
+
+      return { validItems, skipped };
+    }
+
+    /* =========================================================================
+       5. 拖曳與點擊互動 (Unified Pointer Drag & Click Interaction)
+       ========================================================================= */
+    const dragState = {
+      active: false,
+      isDragging: false,
+      pointerId: null,
+      tileId: null,
+      sourceZone: null, // 'pool' | 'answer'
+      sourceIndex: -1,
+      startX: 0,
+      startY: 0,
+      ghostEl: null,
+      sourceEl: null
+    };
+
+    function movePoolTileToAnswer(tileId, targetSlotIdx = -1) {
+      if (state.roundLocked) return;
+      const poolIdx = state.poolIds.indexOf(tileId);
+      if (poolIdx === -1) return;
+
+      let destIdx = targetSlotIdx;
+      if (destIdx < 0 || destIdx >= state.answerSlots.length) {
+        destIdx = state.answerSlots.findIndex(s => s === null);
+      }
+      if (destIdx === -1) return;
+
+      state.poolIds.splice(poolIdx, 1);
+      // 若目標格已有字母，將原字母退回字母池相同位置
+      const displacedId = state.answerSlots[destIdx];
+      if (displacedId !== null) {
+        state.poolIds.splice(poolIdx, 0, displacedId);
+      }
+      state.answerSlots[destIdx] = tileId;
+      playSfx('click');
+      renderTiles();
+      autoCheckIfComplete();
+    }
+
+    function returnAnswerTileToPool(slotIdx) {
+      if (state.roundLocked) return;
+      if (slotIdx < 0 || slotIdx >= state.answerSlots.length) return;
+      const tileId = state.answerSlots[slotIdx];
+      if (!tileId) return;
+      state.answerSlots[slotIdx] = null;
+      state.poolIds.push(tileId);
+      playSfx('click');
+      clearFeedback();
+      renderTiles();
+    }
+
+    function swapOrMoveAnswerSlots(fromIdx, toIdx) {
+      if (state.roundLocked) return;
+      if (fromIdx === toIdx || fromIdx < 0 || toIdx < 0) return;
+      const temp = state.answerSlots[toIdx];
+      state.answerSlots[toIdx] = state.answerSlots[fromIdx];
+      state.answerSlots[fromIdx] = temp;
+      playSfx('click');
+      clearFeedback();
+      renderTiles();
+      autoCheckIfComplete();
+    }
+
+    function autoCheckIfComplete() {
+      if (!state.roundLocked && state.answerSlots.every(s => s !== null)) {
+        const attemptWord = state.answerSlots.map(id => state.tileMap[id].char).join('');
+        if (attemptWord === state.currentWordObj.word) {
+          checkCurrentAnswer();
+        }
+      }
+    }
+
+    function clearDropHighlights() {
+      document.querySelectorAll('.slot-highlight').forEach(el => el.classList.remove('slot-highlight'));
+      document.getElementById('answer-zone').classList.remove('drag-over');
+      document.getElementById('pool-zone').classList.remove('drag-over');
+    }
+
+    function handleTilePointerDown(e) {
+      if (state.roundLocked) return;
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+
+      const tileEl = e.currentTarget;
+      dragState.active = true;
+      dragState.isDragging = false;
+      dragState.pointerId = e.pointerId;
+      dragState.tileId = tileEl.dataset.tileId;
+      dragState.sourceZone = tileEl.dataset.zone;
+      dragState.sourceIndex = Number(tileEl.dataset.index);
+      dragState.startX = e.clientX;
+      dragState.startY = e.clientY;
+      dragState.sourceEl = tileEl;
+
+      tileEl.setPointerCapture(e.pointerId);
+    }
+
+    function handleTilePointerMove(e) {
+      if (!dragState.active || e.pointerId !== dragState.pointerId) return;
+      const dx = e.clientX - dragState.startX;
+      const dy = e.clientY - dragState.startY;
+
+      if (!dragState.isDragging && Math.hypot(dx, dy) > 6) {
+        dragState.isDragging = true;
+        dragState.sourceEl.classList.add('dragging-source');
+
+        const ghost = dragState.sourceEl.cloneNode(true);
+        ghost.classList.remove('dragging-source');
+        ghost.classList.add('drag-ghost');
+        ghost.style.width = dragState.sourceEl.offsetWidth + 'px';
+        ghost.style.height = dragState.sourceEl.offsetHeight + 'px';
+        document.body.appendChild(ghost);
+        dragState.ghostEl = ghost;
+      }
+
+      if (dragState.isDragging && dragState.ghostEl) {
+        dragState.ghostEl.style.left = e.clientX + 'px';
+        dragState.ghostEl.style.top = e.clientY + 'px';
+
+        clearDropHighlights();
+        const elements = document.elementsFromPoint(e.clientX, e.clientY);
+        const slotEl = elements.find(el => el.classList && el.classList.contains('answer-slot'));
+        const answerZone = elements.find(el => el.id === 'answer-zone');
+        const poolZone = elements.find(el => el.id === 'pool-zone');
+
+        if (slotEl) {
+          slotEl.classList.add('slot-highlight');
+        } else if (answerZone) {
+          answerZone.classList.add('drag-over');
+        } else if (poolZone && dragState.sourceZone === 'answer') {
+          poolZone.classList.add('drag-over');
+        }
+      }
+    }
+
+    function handleTilePointerUpOrCancel(e) {
+      if (!dragState.active || e.pointerId !== dragState.pointerId) return;
+
+      const wasDragging = dragState.isDragging;
+      const { tileId, sourceZone, sourceIndex, ghostEl, sourceEl } = dragState;
+
+      if (sourceEl) sourceEl.classList.remove('dragging-source');
+      if (ghostEl && ghostEl.parentNode) ghostEl.parentNode.removeChild(ghostEl);
+      clearDropHighlights();
+
+      dragState.active = false;
+      dragState.isDragging = false;
+      dragState.ghostEl = null;
+      dragState.sourceEl = null;
+
+      if (e.type === 'pointercancel') return;
+
+      if (!wasDragging) {
+        // 短按／點擊模式
+        if (sourceZone === 'pool') {
+          movePoolTileToAnswer(tileId);
+        } else if (sourceZone === 'answer') {
+          returnAnswerTileToPool(sourceIndex);
+        }
+        return;
+      }
+
+      // 拖曳放開模式
+      const elements = document.elementsFromPoint(e.clientX, e.clientY);
+      const slotEl = elements.find(el => el.classList && el.classList.contains('answer-slot'));
+      const answerZone = elements.find(el => el.id === 'answer-zone');
+      const poolZone = elements.find(el => el.id === 'pool-zone');
+
+      if (slotEl) {
+        const targetIdx = Number(slotEl.dataset.slotIndex);
+        if (sourceZone === 'pool') {
+          movePoolTileToAnswer(tileId, targetIdx);
+        } else if (sourceZone === 'answer') {
+          swapOrMoveAnswerSlots(sourceIndex, targetIdx);
+        }
+      } else if (answerZone && sourceZone === 'pool') {
+        movePoolTileToAnswer(tileId);
+      } else if (poolZone && sourceZone === 'answer') {
+        returnAnswerTileToPool(sourceIndex);
+      }
+    }
+
+    /* =========================================================================
+       6. 計時器與 UI 渲染 (Timer, UI Rendering & Event Handlers)
+       ========================================================================= */
+    function stopTimer() {
+      if (state.timerIntervalId) {
+        clearInterval(state.timerIntervalId);
+        state.timerIntervalId = null;
+      }
+    }
+
+    function startCountdown(seconds) {
+      stopTimer();
+      state.remainingSeconds = seconds;
+      renderTimer();
+      state.timerIntervalId = setInterval(() => {
+        if (state.remainingSeconds > 0) {
+          state.remainingSeconds--;
+          renderTimer();
+        }
+        if (state.remainingSeconds <= 0) {
+          stopTimer();
+          handleTimeout();
+        }
+      }, 1000);
+    }
+
+    function handleTimeout() {
+      if (state.timerMode === 'per_word') {
+        state.streak = 0;
+        state.roundSkipped++;
+        if (state.currentWordObj) {
+          state.sessionResults.push({
+            word: state.currentWordObj.word,
+            orig: state.currentWordObj.orig || '',
+            hint: getWordHintText(state.currentWordObj),
+            pos: state.currentWordObj.pos || '',
+            solved: false
+          });
+        }
+        playSfx('wrong');
+        showFeedback('error', `⏰ 時間到！正確答案是 ${getWordDisplayString(state.currentWordObj)}，即將進入下一題`);
+        state.roundLocked = true;
+        renderStats();
+        setTimeout(() => {
+          if (state.phase === 'playing') {
+            nextWord();
+          }
+        }, 1400);
+      } else if (state.timerMode === 'session') {
+        playSfx('wrong');
+        finishSession('timeout');
+      }
+    }
+
+    function renderTimer() {
+      const labelEl = document.getElementById('timer-label');
+      const valEl = document.getElementById('stat-timer');
+      if (state.timerMode === 'off') {
+        labelEl.textContent = '計時';
+        valEl.textContent = '關閉';
+        valEl.classList.remove('timer-warn');
+        return;
+      }
+      labelEl.textContent = state.timerMode === 'per_word' ? '本題剩餘' : '整局剩餘';
+      valEl.textContent = `${state.remainingSeconds}s`;
+      if (state.remainingSeconds <= 5) {
+        valEl.classList.add('timer-warn');
+      } else {
+        valEl.classList.remove('timer-warn');
+      }
+    }
+
+    function showFeedback(type, text) {
+      const el = document.getElementById('feedback-banner');
+      el.className = `feedback-banner show ${type}`;
+      el.textContent = text;
+    }
+
+    function clearFeedback() {
+      const el = document.getElementById('feedback-banner');
+      el.className = 'feedback-banner';
+      el.textContent = '';
+    }
+
+    function createTileElement(tileId, zone, index) {
+      const tileData = state.tileMap[tileId];
+      const div = document.createElement('div');
+      div.className = `tile${zone === 'answer' ? ' in-answer' : ''}`;
+      div.textContent = tileData.char;
+      div.dataset.tileId = tileId;
+      div.dataset.zone = zone;
+      div.dataset.index = String(index);
+      div.setAttribute('role', 'button');
+      div.setAttribute('aria-label', `字母 ${tileData.char}`);
+      div.addEventListener('pointerdown', handleTilePointerDown);
+      div.addEventListener('pointermove', handleTilePointerMove);
+      div.addEventListener('pointerup', handleTilePointerUpOrCancel);
+      div.addEventListener('pointercancel', handleTilePointerUpOrCancel);
+      return div;
+    }
+
+    function renderTiles() {
+      const answerZone = document.getElementById('answer-zone');
+      const poolZone = document.getElementById('pool-zone');
+      answerZone.innerHTML = '';
+      poolZone.innerHTML = '';
+
+      state.answerSlots.forEach((tileId, idx) => {
+        const slot = document.createElement('div');
+        slot.className = `answer-slot${tileId ? ' has-tile' : ''}`;
+        slot.dataset.slotIndex = String(idx);
+        if (tileId) {
+          slot.appendChild(createTileElement(tileId, 'answer', idx));
+        }
+        answerZone.appendChild(slot);
+      });
+
+      state.poolIds.forEach((tileId, idx) => {
+        poolZone.appendChild(createTileElement(tileId, 'pool', idx));
+      });
+    }
+
+    function renderTopBar() {
+      const profile = getActiveProfile();
+      document.getElementById('user-pill').textContent = `👤 ${profile ? profile.name : '訪客'}`;
+      document.getElementById('best-pill').textContent = `🏆 最高分: ${profile ? profile.bestScore : 0}`;
+      document.getElementById('sync-status-pill').textContent = state.syncStatusText;
+    }
+
+    function renderStats() {
+      document.getElementById('stat-score').textContent = String(state.score);
+      document.getElementById('stat-streak').textContent = `${state.streak} (${state.bestSessionStreak})`;
+      const acc = state.attempts === 0 ? 100 : Math.round((state.correctCount / state.attempts) * 100);
+      document.getElementById('stat-accuracy').textContent = `${acc}%`;
+      renderTimer();
+    }
+
+    function renderLevelGrid() {
+      const profile = getActiveProfile();
+      ensureProfileLevels(profile);
+      const clearedLevels = getTotalClearedLevels(profile);
+      const totalStars = getTotalStars(profile);
+      const allClear = clearedLevels >= LEVEL_COUNT;
+
+      document.getElementById('overview-cleared-pill').textContent = `🚩 已通關: ${clearedLevels} / ${LEVEL_COUNT}`;
+      document.getElementById('overview-stars-pill').textContent = `⭐ 星星: ${totalStars} / ${LEVEL_COUNT * 3}`;
+      document.getElementById('overview-allclear-pill').classList.toggle('hidden', !allClear);
+
+      const grid = document.getElementById('level-grid');
+      grid.innerHTML = '';
+
+      for (let lvl = 1; lvl <= LEVEL_COUNT; lvl++) {
+        const rec = getLevelRecord(profile, lvl);
+        const unlocked = isLevelUnlocked(profile, lvl);
+        const cleared = isLevelCleared(rec);
+        const words = getLevelWords(lvl);
+        const solvedCount = rec.solvedIds.length;
+        const pct = Math.min(100, Math.round((solvedCount / words.length) * 100));
+
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.className = `level-card${cleared ? ' cleared' : ''}${!unlocked ? ' locked' : ''}`;
+        card.disabled = !unlocked;
+
+        const starsStr = unlocked
+          ? `${rec.starMastered ? '⭐' : '☆'}${rec.starPerfectAcc ? '⭐' : '☆'}${rec.starChallenge ? '⭐' : '☆'}`
+          : '🔒';
+
+        const metaLines = [];
+        metaLines.push(`已對 ${solvedCount} / ${words.length} 字`);
+        if (rec.plays > 0) {
+          metaLines.push(`最佳 ${rec.bestScore}｜${rec.bestAccuracy}%`);
+        } else if (!unlocked) {
+          metaLines.push('通關前一關解鎖');
+        } else {
+          metaLines.push('點擊開始挑戰');
+        }
+
+        card.innerHTML = `
+          <div class="level-num">第 ${lvl} 關</div>
+          <div class="level-stars" aria-label="星等">${starsStr}</div>
+          <div class="level-progress-wrap"><div class="level-progress-fill" style="width:${pct}%"></div></div>
+          <div class="level-meta">${metaLines.join('<br>')}</div>
+        `;
+
+        if (unlocked) {
+          card.addEventListener('click', () => startLevel(lvl));
+        }
+        grid.appendChild(card);
+      }
+    }
+
+    function renderPhase() {
+      const shell = document.getElementById('app-shell');
+      const startEl = document.getElementById('start-screen');
+      const playEl = document.getElementById('game-play-area');
+      const summaryEl = document.getElementById('summary-screen');
+
+      shell.classList.toggle('is-playing', state.phase === 'playing');
+      startEl.classList.toggle('hidden', state.phase !== 'idle');
+      playEl.classList.toggle('hidden', state.phase !== 'playing');
+      summaryEl.classList.toggle('hidden', state.phase !== 'finished');
+
+      if (state.phase === 'idle') {
+        renderLevelGrid();
+      }
+    }
+
+    function renderSummary() {
+      const profile = getActiveProfile();
+      const rec = getLevelRecord(profile, state.currentLevel);
+      const total = state.deck.length;
+      const solvedCount = state.sessionResults.filter(r => r.solved).length;
+      const acc = state.attempts === 0 ? 0 : Math.round((state.correctCount / state.attempts) * 100);
+      const meta = state.lastRoundMeta || {};
+
+      let titleText = `🎉 第 ${state.currentLevel} 關本局完成！`;
+      if (state.finishReason === 'timeout') {
+        titleText = `🏁 第 ${state.currentLevel} 關時間到！`;
+      } else if (meta.justAllCleared) {
+        titleText = `🏆 恭喜全部 20 關通關！自由選關已開啟！`;
+      } else if (meta.justUnlockedNext) {
+        titleText = `🔓 恭喜過關！已解鎖第 ${state.currentLevel + 1} 關！`;
+      }
+      document.getElementById('summary-title').textContent = titleText;
+
+      const grid = document.getElementById('summary-grid');
+      grid.innerHTML = `
+        <div class="summary-stat"><div class="summary-stat-label">答對題數</div><div class="summary-stat-value">${solvedCount} / ${total}</div></div>
+        <div class="summary-stat"><div class="summary-stat-label">本局分數 (最佳)</div><div class="summary-stat-value">${state.score} (${rec.bestScore})</div></div>
+        <div class="summary-stat"><div class="summary-stat-label">最高連對</div><div class="summary-stat-value">${state.bestSessionStreak}</div></div>
+        <div class="summary-stat"><div class="summary-stat-label">正確率 (最高)</div><div class="summary-stat-value">${acc}% (${rec.bestAccuracy}%)</div></div>
+      `;
+
+      const levelTotal = getLevelWords(state.currentLevel).length;
+      const checklist = document.getElementById('summary-star-checklist');
+      checklist.innerHTML = `
+        <div class="star-check-item ${rec.starMastered ? 'earned' : ''}">
+          <span>${rec.starMastered ? '⭐' : '☆'} 完成星：累計答對本關全部 ${levelTotal} 字</span>
+          <span>${rec.solvedIds.length} / ${levelTotal}</span>
+        </div>
+        <div class="star-check-item ${rec.starPerfectAcc ? 'earned' : ''}">
+          <span>${rec.starPerfectAcc ? '⭐' : '☆'} 正確率星：單局 15 題一次全對（0 錯誤、0 跳過）</span>
+          <span>${rec.starPerfectAcc ? '已獲得' : (meta.isPerfectRound ? '本局達成！' : `錯 ${state.roundWrongAttempts} / 跳 ${state.roundSkipped}`)}</span>
+        </div>
+        <div class="star-check-item ${rec.starChallenge ? 'earned' : ''}">
+          <span>${rec.starChallenge ? '⭐' : '☆'} 挑戰星：全程隱藏提示 或 開啟計時下一次全對</span>
+          <span>${rec.starChallenge ? '已獲得' : (meta.isChallengeRound ? '本局達成！' : '未達成')}</span>
+        </div>
+      `;
+
+      const nextBtn = document.getElementById('btn-next-level');
+      const canNext = state.currentLevel < LEVEL_COUNT && isLevelUnlocked(profile, state.currentLevel + 1);
+      nextBtn.classList.toggle('hidden', !canNext);
+      if (canNext) {
+        nextBtn.textContent = `➡️ 挑戰第 ${state.currentLevel + 1} 關`;
+      }
+
+      const list = document.getElementById('summary-review-list');
+      list.innerHTML = '';
+      state.sessionResults.forEach(item => {
+        const row = document.createElement('div');
+        row.className = `review-item ${item.solved ? 'ok' : 'skip'}`;
+        const wordDisplay = item.orig ? `${item.word} (${item.orig})` : item.word;
+        const posLabel = item.pos ? `[${item.pos}] ` : '';
+        row.innerHTML = `<span><strong>${escapeHtml(wordDisplay)}</strong> — ${escapeHtml(posLabel + item.hint)}</span><span>${item.solved ? '✅ 答對' : '⏭️ 略過'}</span>`;
+        list.appendChild(row);
+      });
+    }
+
+    function renderGame() {
+      renderPhase();
+      if (state.phase === 'playing' && state.currentWordObj) {
+        document.getElementById('level-badge').textContent = `第 ${state.currentLevel} 關`;
+        document.getElementById('progress-badge').textContent = `第 ${state.currentIndex + 1} / ${state.deck.length} 題`;
+        document.getElementById('word-length-label').textContent = `${state.currentWordObj.word.length} 字母`;
+
+        const chalBadge = document.getElementById('challenge-badge');
+        const stillChallenge = state.roundWrongAttempts === 0 && state.roundSkipped === 0 && (!state.usedHintInRound || state.timerMode !== 'off');
+        chalBadge.classList.toggle('hidden', !stillChallenge);
+
+        const hintEl = document.getElementById('hint-text');
+        const btnHint = document.getElementById('btn-toggle-hint');
+        if (state.showHint) {
+          const posHtml = state.currentWordObj.pos ? `<span class="pos-badge">${escapeHtml(state.currentWordObj.pos)}</span>` : '';
+          hintEl.innerHTML = `${posHtml}${escapeHtml(getWordHintText(state.currentWordObj))}`;
+          btnHint.textContent = '💡 隱藏提示';
+        } else {
+          hintEl.textContent = '（提示已隱藏・聽發音拼字）';
+          btnHint.textContent = '💡 顯示提示';
+        }
+        renderTiles();
+      } else if (state.phase === 'finished') {
+        renderSummary();
+      }
+
+      renderTopBar();
+      renderStats();
+    }
+
+    function renderProfileModal() {
+      const listEl = document.getElementById('profile-list');
+      listEl.innerHTML = '';
+      state.profiles.forEach(prof => {
+        ensureProfileLevels(prof);
+        const item = document.createElement('div');
+        item.className = `profile-item${prof.id === state.activeProfileId ? ' active' : ''}`;
+        const info = document.createElement('div');
+        info.innerHTML = `<strong>${escapeHtml(prof.name)}</strong> <span class="small-note">(PIN: ${escapeHtml(prof.pin)})</span><br><span class="small-note">最高分: ${prof.bestScore} ｜ 通關: ${getTotalClearedLevels(prof)}/20 關 ｜ ⭐ ${getTotalStars(prof)}/60</span>`;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = prof.id === state.activeProfileId ? 'btn-primary' : 'btn-secondary';
+        btn.textContent = prof.id === state.activeProfileId ? '使用中' : '切換';
+        btn.disabled = prof.id === state.activeProfileId;
+        btn.addEventListener('click', () => {
+          state.activeProfileId = prof.id;
+          saveStorage();
+          resetSessionAndStart();
+          renderProfileModal();
+        });
+        item.appendChild(info);
+        item.appendChild(btn);
+        listEl.appendChild(item);
+      });
+    }
+
+    function renderBankModal() {
+      const bank = getActiveWordBank();
+      document.getElementById('bank-count-label').textContent = String(bank.length);
+      const profile = getActiveProfile();
+      const lines = (profile && profile.customBank ? profile.customBank : bank).map(item => `${item.word},${item.hint}`);
+      document.getElementById('bank-textarea').value = lines.join('\n');
+      document.getElementById('bank-feedback').textContent = '';
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function showStartScreen() {
+      stopTimer();
+      state.phase = 'idle';
+      state.roundLocked = false;
+      state.score = 0;
+      state.streak = 0;
+      state.bestSessionStreak = 0;
+      state.attempts = 0;
+      state.correctCount = 0;
+      state.sessionResults = [];
+      clearFeedback();
+      renderGame();
+
+      // 結算後自動同步至 Supabase 雲端
+      if (profile) {
+        syncProfileWithCloud(profile, { silent: true });
+      }
+    }
+
+    function startLevel(levelNum) {
+      const profile = getActiveProfile();
+      if (!isLevelUnlocked(profile, levelNum)) return;
+      state.currentLevel = levelNum;
+      startNewRound();
+    }
+
+    function startNewRound() {
+      stopTimer();
+      state.phase = 'playing';
+      state.finishReason = 'completed';
+      state.score = 0;
+      state.streak = 0;
+      state.bestSessionStreak = 0;
+      state.attempts = 0;
+      state.correctCount = 0;
+      state.roundWrongAttempts = 0;
+      state.roundSkipped = 0;
+      state.usedHintInRound = state.showHint;
+      state.lastRoundMeta = null;
+      state.sessionResults = [];
+      buildDeck();
+      if (state.timerMode === 'session') {
+        startCountdown(state.timerSecondsSetting);
+      }
+      loadWordAtCurrentIndex();
+    }
+
+    function finishSession(reason = 'completed') {
+      stopTimer();
+      state.phase = 'finished';
+      state.finishReason = reason;
+      state.roundLocked = true;
+
+      const profile = getActiveProfile();
+      const solvedCount = state.sessionResults.filter(r => r.solved).length;
+      const acc = state.attempts === 0 ? 0 : Math.round((state.correctCount / state.attempts) * 100);
+      const isPerfectRound = reason === 'completed'
+        && state.deck.length > 0
+        && solvedCount === state.deck.length
+        && state.roundWrongAttempts === 0
+        && state.roundSkipped === 0;
+      const isChallengeRound = isPerfectRound && (!state.usedHintInRound || state.timerMode !== 'off');
+
+      let justUnlockedNext = false;
+      let justAllCleared = false;
+
+      if (profile) {
+        const rec = getLevelRecord(profile, state.currentLevel);
+        const wasCleared = isLevelCleared(rec);
+        const wasAllCleared = isAllLevelsCleared(profile);
+
+        rec.plays = (rec.plays || 0) + 1;
+        rec.bestScore = Math.max(rec.bestScore || 0, state.score);
+        rec.bestAccuracy = Math.max(rec.bestAccuracy || 0, acc);
+        if (rec.solvedIds.length >= getLevelWords(state.currentLevel).length) {
+          rec.starMastered = true;
+        }
+        if (isPerfectRound) {
+          rec.starPerfectAcc = true;
+        }
+        if (isChallengeRound) {
+          rec.starChallenge = true;
+        }
+        const nowCleared = isLevelCleared(rec);
+        const nowAllCleared = isAllLevelsCleared(profile);
+        if (!wasCleared && nowCleared && state.currentLevel < LEVEL_COUNT) {
+          justUnlockedNext = true;
+        }
+        if (!wasAllCleared && nowAllCleared) {
+          justAllCleared = true;
+        }
+        profile.updatedAt = new Date().toISOString();
+        saveStorage();
+      }
+
+      state.lastRoundMeta = {
+        isPerfectRound,
+        isChallengeRound,
+        justUnlockedNext,
+        justAllCleared
+      };
+
+      clearFeedback();
+      renderGame();
+
+      // 結算後自動同步至 Supabase 雲端
+      if (profile) {
+        syncProfileWithCloud(profile, { silent: true });
+      }
+    }
+
+    function resetSessionAndStart() {
+      showStartScreen();
+    }
+
+    function openModal(id) {
+      if (id === 'modal-profile') renderProfileModal();
+      if (id === 'modal-bank') renderBankModal();
+      document.getElementById(id).classList.add('open');
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('open');
+    }
+
+    function bindEvents() {
+      // 結算與返回關卡按鈕
+      document.getElementById('btn-restart-game').addEventListener('click', startNewRound);
+      document.getElementById('btn-next-level').addEventListener('click', () => {
+        if (state.currentLevel < LEVEL_COUNT) {
+          startLevel(state.currentLevel + 1);
+        }
+      });
+      document.getElementById('btn-back-home').addEventListener('click', showStartScreen);
+      document.getElementById('btn-quit-to-levels').addEventListener('click', showStartScreen);
+
+      // 控制按鈕
+      document.getElementById('btn-clear').addEventListener('click', () => {
+        if (state.roundLocked) return;
+        const returned = state.answerSlots.filter(Boolean);
+        state.answerSlots.fill(null);
+        state.poolIds.push(...returned);
+        clearFeedback();
+        playSfx('click');
+        renderTiles();
+      });
+
+      document.getElementById('btn-reshuffle').addEventListener('click', () => {
+        if (state.roundLocked) return;
+        if (state.poolIds.length > 1) {
+          state.poolIds = fisherYatesShuffle(state.poolIds);
+          playSfx('click');
+          renderTiles();
+        }
+      });
+
+      document.getElementById('btn-toggle-hint').addEventListener('click', () => {
+        state.showHint = !state.showHint;
+        if (state.showHint && state.phase === 'playing') {
+          state.usedHintInRound = true;
+        }
+        renderGame();
+      });
+
+      document.getElementById('btn-check').addEventListener('click', checkCurrentAnswer);
+
+      document.getElementById('btn-skip').addEventListener('click', () => {
+        if (state.phase !== 'playing') return;
+        if (!state.roundLocked && state.currentWordObj) {
+          state.streak = 0;
+          state.roundSkipped++;
+          state.sessionResults.push({
+            word: state.currentWordObj.word,
+            orig: state.currentWordObj.orig || '',
+            hint: getWordHintText(state.currentWordObj),
+            pos: state.currentWordObj.pos || '',
+            solved: false
+          });
+        }
+        nextWord();
+      });
+
+      // 語音與音效
+      document.getElementById('btn-speak').addEventListener('click', speakCurrentWord);
+      document.querySelectorAll('.speed-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.speed-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          state.speechRate = Number(btn.dataset.rate) || 1;
+        });
+      });
+
+      document.getElementById('btn-mute').addEventListener('click', (e) => {
+        state.muted = !state.muted;
+        e.currentTarget.textContent = state.muted ? '🔇 已靜音' : '🔔 音效開';
+      });
+
+      // 鍵盤支援 (桌機便利操作)
+      document.addEventListener('keydown', (e) => {
+        if (state.phase !== 'playing') return;
+        if (document.querySelector('.modal-backdrop.open')) return;
+        if (state.roundLocked) return;
+
+        if (/^[a-zA-Z]$/.test(e.key)) {
+          const upper = e.key.toUpperCase();
+          const matchingId = state.poolIds.find(id => state.tileMap[id].char === upper);
+          if (matchingId) {
+            movePoolTileToAnswer(matchingId);
+          }
+        } else if (e.key === 'Backspace') {
+          for (let i = state.answerSlots.length - 1; i >= 0; i--) {
+            if (state.answerSlots[i] !== null) {
+              returnAnswerTileToPool(i);
+              break;
+            }
+          }
+        } else if (e.key === 'Enter') {
+          checkCurrentAnswer();
+        }
+      });
+
+      // Modal 開關與手動雲端同步
+      document.getElementById('btn-cloud-sync-now').addEventListener('click', async () => {
+        const profile = getActiveProfile();
+        if (!profile) return;
+        const result = await syncProfileWithCloud(profile, { silent: false });
+        if (result.ok) {
+          renderGame();
+        } else if (result.message) {
+          alert(`雲端同步未完成：${result.message}`);
+        }
+      });
+      document.getElementById('btn-open-profile').addEventListener('click', () => openModal('modal-profile'));
+      document.getElementById('btn-open-bank').addEventListener('click', () => openModal('modal-bank'));
+      document.getElementById('btn-open-settings').addEventListener('click', () => openModal('modal-settings'));
+      document.getElementById('btn-open-pwa').addEventListener('click', () => openModal('modal-pwa'));
+
+      document.querySelectorAll('[data-close]').forEach(btn => {
+        btn.addEventListener('click', () => closeModal(btn.dataset.close));
+      });
+      document.querySelectorAll('.modal-backdrop').forEach(backdrop => {
+        backdrop.addEventListener('click', (e) => {
+          if (e.target === backdrop) backdrop.classList.remove('open');
+        });
+      });
+
+      // 建立新設定檔或登入既有雲端設定檔
+      document.getElementById('btn-create-profile').addEventListener('click', async () => {
+        const name = document.getElementById('new-profile-name').value.trim();
+        const pin = document.getElementById('new-profile-pin').value.trim();
+        const fb = document.getElementById('sync-feedback');
+        if (!name) {
+          fb.textContent = '⚠️ 請輸入顯示名稱';
+          return;
+        }
+        if (!/^\d{4}$/.test(pin)) {
+          fb.textContent = '⚠️ PIN 碼必須為 4 位數字（例：1234）';
+          return;
+        }
+
+        // 若本機已有相同名稱（不分大小寫）且 PIN 相符，直接切換並同步
+        let target = state.profiles.find(p => p.name.trim().toLowerCase() === name.toLowerCase());
+        const isNewLocal = !target;
+        if (target && String(target.pin) !== pin) {
+          fb.textContent = `⚠️ 本機已有「${target.name}」，但 PIN 碼不符`;
+          return;
+        }
+        if (!target) {
+          target = createDefaultProfile(name, pin);
+        }
+
+        fb.textContent = '☁️ 正在連線 Supabase 同步 / 登入...';
+        const syncRes = await syncProfileWithCloud(target, { silent: false });
+        if (!syncRes.ok && syncRes.reason === 'pin_mismatch') {
+          fb.textContent = '⚠️ 雲端已有此名稱，但 PIN 碼不正確，請重新確認！';
+          return;
+        }
+
+        if (isNewLocal) {
+          state.profiles.push(target);
+        }
+        state.activeProfileId = target.id;
+        saveStorage();
+        document.getElementById('new-profile-name').value = '';
+        document.getElementById('new-profile-pin').value = '';
+
+        if (syncRes.ok) {
+          fb.textContent = `✅ 已登入並同步「${target.name}」（通關 ${getTotalClearedLevels(target)}/20 關｜⭐ ${getTotalStars(target)}/60）`;
+        } else {
+          fb.textContent = `✅ 已在本機建立「${target.name}」（${syncRes.message || '連線恢復後會自動同步'}）`;
+        }
+        resetSessionAndStart();
+        renderProfileModal();
+      });
+
+      // 同步碼匯出／下載／匯入
+      document.getElementById('btn-export-sync').addEventListener('click', async () => {
+        const profile = getActiveProfile();
+        const code = encodeSyncCode(profile);
+        const box = document.getElementById('sync-export-text');
+        box.value = code;
+        const fb = document.getElementById('sync-feedback');
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(code);
+            fb.textContent = '✅ 已產生並複製同步碼！可貼到另一台裝置匯入。';
+          } else {
+            fb.textContent = '✅ 已產生同步碼，請全選複製上方文字。';
+          }
+        } catch {
+          fb.textContent = '✅ 已產生同步碼，請全選複製上方文字。';
+        }
+      });
+
+      document.getElementById('btn-download-sync').addEventListener('click', () => {
+        const profile = getActiveProfile();
+        ensureProfileLevels(profile);
+        const payload = {
+          v: 2,
+          name: profile.name,
+          pin: profile.pin,
+          bestScore: profile.bestScore || 0,
+          bestStreak: profile.bestStreak || 0,
+          clearedCount: profile.clearedCount || 0,
+          clearedWords: profile.clearedWords || [],
+          levels: profile.levels,
+          updatedAt: new Date().toISOString()
+        };
+        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `spellwords600-${profile.name}-sync.json`;
+        a.click();
+        URL.revokeObjectURL(url);
+      });
+
+      document.getElementById('btn-import-sync').addEventListener('click', () => {
+        const raw = document.getElementById('sync-import-text').value;
+        const fb = document.getElementById('sync-feedback');
+        try {
+          const payload = decodeSyncPayload(raw);
+          const msg = mergeProfileFromRemote(payload);
+          fb.textContent = '✅ ' + msg;
+          document.getElementById('sync-import-text').value = '';
+          resetSessionAndStart();
+          renderProfileModal();
+        } catch (err) {
+          fb.textContent = '⚠️ ' + err.message;
+        }
+      });
+
+      document.getElementById('sync-file-input').addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          document.getElementById('sync-import-text').value = String(reader.result || '');
+        };
+        reader.readAsText(file);
+      });
+
+      // 題庫管理
+      document.getElementById('bank-file-input').addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          document.getElementById('bank-textarea').value = String(reader.result || '');
+          document.getElementById('bank-feedback').textContent = `📂 已載入檔案「${file.name}」，請點擊「驗證並儲存題庫」套用。`;
+        };
+        reader.readAsText(file);
+      });
+
+      document.getElementById('btn-save-bank').addEventListener('click', () => {
+        const raw = document.getElementById('bank-textarea').value;
+        const fb = document.getElementById('bank-feedback');
+        try {
+          const { validItems, skipped } = parseAndValidateCustomBank(raw);
+          const profile = getActiveProfile();
+          profile.customBank = validItems;
+          profile.updatedAt = new Date().toISOString();
+          saveStorage();
+          fb.textContent = `✅ 已儲存 ${validItems.length} 題${skipped > 0 ? `（略過 ${skipped} 筆無效或重複項目）` : ''}`;
+          document.getElementById('bank-count-label').textContent = String(validItems.length);
+          resetSessionAndStart();
+        } catch (err) {
+          fb.textContent = '⚠️ ' + err.message;
+        }
+      });
+
+      document.getElementById('btn-export-bank-json').addEventListener('click', () => {
+        const bank = getActiveWordBank();
+        document.getElementById('bank-textarea').value = JSON.stringify(bank, null, 2);
+        document.getElementById('bank-feedback').textContent = '📤 已轉換為 JSON 格式，可直接複製備份。';
+      });
+
+      document.getElementById('btn-restore-bank').addEventListener('click', () => {
+        const profile = getActiveProfile();
+        profile.customBank = null;
+        profile.updatedAt = new Date().toISOString();
+        saveStorage();
+        renderBankModal();
+        document.getElementById('bank-feedback').textContent = '🔄 已還原為內建預設題庫！';
+        resetSessionAndStart();
+      });
+
+      // 設定套用
+      document.getElementById('btn-apply-settings').addEventListener('click', () => {
+        state.timerMode = document.getElementById('sel-timer-mode').value;
+        state.timerSecondsSetting = Number(document.getElementById('sel-timer-seconds').value) || 30;
+        state.wrongPenalty = Number(document.getElementById('sel-wrong-penalty').value) || 0;
+        closeModal('modal-settings');
+        resetSessionAndStart();
+      });
+    }
+
+    // 啟動初始化
+    loadStorage();
+    bindEvents();
+    resetSessionAndStart();
+    // 啟動時若非預設訪客，自動從 Supabase 拉取並合併最新進度
+    const initProfile = getActiveProfile();
+    if (initProfile) {
+      syncProfileWithCloud(initProfile, { silent: true });
+    }
+  </script>
+</body>
+</html>
